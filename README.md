@@ -19,7 +19,7 @@ The catalog is TypeScript, not a CMS. Edit the files; the pages follow.
 
 ## Develop
 
-Node 22.12+ and [pnpm](https://pnpm.io).
+Node 24+ and [pnpm](https://pnpm.io).
 
 ```sh
 pnpm install
