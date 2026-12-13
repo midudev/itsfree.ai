@@ -179,6 +179,18 @@ export const RESOURCES: Resource[] = [
 		openaiCompatible: true
 	},
 	{
+		id: 'wowrouter',
+		name: 'WowRouter',
+		url: 'https://wowrouter.org/free',
+		description: 'LLM router with 31 models at $0. 1,000 requests a minute, no card, no balance, OpenAI-compatible.',
+		category: 'api',
+		quota: '31 models at zero cost',
+		limits: ['1,000 requests/minute', '1M context', '31 free models'],
+		models: ['nemotron', 'laguna'],
+		noCard: true,
+		openaiCompatible: true
+	},
+	{
 		id: 'cerebras',
 		name: 'Cerebras',
 		url: 'https://cloud.cerebras.ai/',
