@@ -161,6 +161,8 @@ files: [src/layouts/Layout.astro, src/lib/seo.ts, src/components/SiteHeader.astr
 
 ## decisions
 
+- 2026-12-14: WowRouter (PR #4) waits. Its live catalog matches the PR (31 of 948 ids at $0), but `wowrouter.org` was registered on 10 Dec 2026 and the PR author is affiliated. Revisit once the service has run for a few months. Its official pages do not promise a permanent free tier, so do not say "permanent" or "no end date".
+
 - 2026-10-17: Add IteraCompute from its public free-tier page and live model catalog. List only the free Qwen3.8-27B route, with shared-capacity limits and email signup; do not describe paid models or recharge tiers as unconditional free access.
 
 - 2026-09-24: Lovie FreeTokens is a Mac utility, not a hosted API. It harvests keys from 20 providers already on this site and fronts them at `localhost:8787`. The ~162M tokens/month figure is the sum of those free tiers, so it stays in the toolbox and does not add to the free-model count.
