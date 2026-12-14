@@ -127,7 +127,9 @@ files: [src/data/collections.ts, src/pages/[collection].astro]
 links: [providers]
 
 ## Chrome, SEO and share cards {#chrome}
-files: [src/layouts/Layout.astro, src/lib/seo.ts, src/components/SiteHeader.astro, src/components/SiteFooter.astro, astro.config.mjs, wrangler.jsonc, package.json, pnpm-workspace.yaml, public/og.png, public/og/**, public/favicon.ico, public/favicon.svg, public/favicon-16x16.png, public/favicon-32x32.png, public/apple-touch-icon.png, public/icon-192x192.png, public/icon-512x512.png, public/site.webmanifest, scripts/build-og-image.py, scripts/build-favicons.py]
+files: [src/layouts/Layout.astro, src/lib/seo.ts, src/components/SiteHeader.astro, src/components/SiteFooter.astro, astro.config.mjs, cloudflare.config.ts, wrangler.jsonc, package.json, pnpm-workspace.yaml, public/og.png, public/og/**, public/favicon.ico, public/favicon.svg, public/favicon-16x16.png, public/favicon-32x32.png, public/apple-touch-icon.png, public/icon-192x192.png, public/icon-512x512.png, public/site.webmanifest, scripts/build-og-image.py, scripts/build-favicons.py]
+- [x] Build the catalog with the stable @astrojs/cloudflare 15 adapter {#cf-adapter-15}
+  by: codex
 - [x] Run Workers Builds on pnpm 11 {#pnpm-cf-11}
   by: cursor
   from: agent

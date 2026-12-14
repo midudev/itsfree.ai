@@ -24,3 +24,8 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 .agenttrail/
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/

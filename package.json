@@ -10,19 +10,21 @@
 		"dev": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
-		"deploy": "astro build && wrangler deploy",
+		"deploy": "cf deploy",
 		"astro": "astro",
 		"icons": "python3 scripts/fetch-favicons.py",
 		"fonts": "python3 scripts/build-fonts.py",
 		"og": "python3 scripts/build-og-image.py",
-		"favicons": "python3 scripts/build-favicons.py"
+		"favicons": "python3 scripts/build-favicons.py",
+		"generate-types": "cf workers types"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "^14.3.0",
+		"@astrojs/cloudflare": "^15.0.0",
 		"@astrojs/sitemap": "^3.7.4",
-		"astro": "^7.3.1"
+		"astro": "^7.5.1"
 	},
 	"devDependencies": {
-		"wrangler": "^4.129.1"
+		"@cloudflare/vite-plugin": "^2.0.3",
+		"cf": "^1.1.0"
 	}
 }
