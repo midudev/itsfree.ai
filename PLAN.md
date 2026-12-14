@@ -89,6 +89,10 @@ links: [models, collections]
   by: cursor
   from: agent
   tech: quota stacks; card min-width 0 so nowrap mono cannot widen the page
+- [x] Add Lovie FreeTokens as a tool {#lovie-freetokens}
+  by: cursor
+  from: agent
+  tech: Mac app harvests 20 existing free tiers onto localhost:8787; not a new hosted API
 
 ## List every free model {#models}
 files: [src/data/models.ts, src/pages/models.astro, src/pages/model/[slug].astro]
@@ -158,6 +162,8 @@ files: [src/layouts/Layout.astro, src/lib/seo.ts, src/components/SiteHeader.astr
 ## decisions
 
 - 2026-10-17: Add IteraCompute from its public free-tier page and live model catalog. List only the free Qwen3.8-27B route, with shared-capacity limits and email signup; do not describe paid models or recharge tiers as unconditional free access.
+
+- 2026-09-24: Lovie FreeTokens is a Mac utility, not a hosted API. It harvests keys from 20 providers already on this site and fronts them at `localhost:8787`. The ~162M tokens/month figure is the sum of those free tiers, so it stays in the toolbox and does not add to the free-model count.
 
 - 2026-09-08: The source repo is https://github.com/midudev/itsfree.ai. Header uses the GitHub mark so the phone row still keeps @midudev; footer Project lists GitHub next to itsfree.dev; README points at the same URL.
 - 2026-09-08: Bump to Astro 7.3.1, @astrojs/cloudflare 14.3.0, @astrojs/sitemap 3.7.4, Wrangler 4.129.1. Leave packageManager at pnpm@11.24.0 — Workers Builds is pinned to PNPM_VERSION=11.24.0.

@@ -688,6 +688,18 @@ export const RESOURCES: Resource[] = [
 		noCard: true,
 		noSignup: true,
 		pick: true
+	},
+	{
+		id: 'lovie-freetokens',
+		name: 'Lovie FreeTokens',
+		url: 'https://www.lovie.co/freetools/freetokens',
+		description:
+			'Mac app that signs you up across 20 free providers and serves their keys on one local OpenAI endpoint.',
+		category: 'tool',
+		quota: '~162M tokens a month',
+		limits: ['20 providers', '~400 chat models', 'localhost:8787', 'macOS 14+'],
+		noCard: true,
+		openaiCompatible: true
 	}
 ]
 
