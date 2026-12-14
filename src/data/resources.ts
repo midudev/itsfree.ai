@@ -264,18 +264,6 @@ export const RESOURCES: Resource[] = [
 		openaiCompatible: true
 	},
 	{
-		id: 'iteracompute',
-		name: 'IteraCompute',
-		url: 'https://iteracompute.com/free/',
-		description: 'Self-hosted Qwen3.8-27B promotion ending November 24, 2026 at 08:00 UTC. No card or top-up.',
-		category: 'api',
-		quota: '30M tokens per month during the promotion',
-		limits: ['160K tokens/minute', '128K context', '1 free model'],
-		models: ['qwen-3-8-27b'],
-		noCard: true,
-		openaiCompatible: true
-	},
-	{
 		id: 'cloud-modelscope',
 		name: 'ModelScope',
 		url: 'https://modelscope.cn',
