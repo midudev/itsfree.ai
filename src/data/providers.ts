@@ -147,6 +147,24 @@ export const PROVIDERS: Record<string, Provider> = {
 			'The docs table lists 9 free ids; live /v1/models has 12 at $0. Laguna here is 33K, not the 256K NIM window. nemotron-3.5-content-safety is a classifier.'
 		]
 	},
+	wowrouter: {
+		baseUrl: 'https://api.wowrouter.org/v1',
+		apiKeyUrl: 'https://wowrouter.org/free',
+		envVar: 'WOWROUTER_API_KEY',
+		exampleModel: 'deepseek/deepseek-v4.1-flash-free',
+		requirement: 'email',
+		freeModels: 31,
+		maxContext: '1M',
+		rateLimit: '1,000 requests/minute per API key; no daily cap',
+		modalities: ['text', 'embedding', 'rerank', 'speech'],
+		openaiCompatible: true,
+		docsUrl: 'https://wowrouter.org/free',
+		gotchas: [
+			'Only the $0 ids are free. The rest of the 948-model catalogue is pay-as-you-go; a paid id on a zero-balance account returns 402.',
+			'No card and no balance needed for the free ids: email signup, then a key. The free tier is permanent, with no end date.',
+			'Free ids are marked in the public /v1/models list with pricing.is_free. The catalogue can add or remove free models over time.'
+		]
+	},
 	'vercel-ai-gateway': {
 		baseUrl: 'https://ai-gateway.vercel.sh/v1',
 		apiKeyUrl: 'https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai',
