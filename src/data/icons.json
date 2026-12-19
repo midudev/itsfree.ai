@@ -184,6 +184,10 @@
 			"src": "/icons/tokenizer.png",
 			"tone": "light"
 		},
+		"vaaya": {
+			"src": "/icons/vaaya.png",
+			"tone": "dark"
+		},
 		"vercel-ai-gateway": {
 			"src": "/icons/vercel-ai-gateway.png",
 			"tone": "dark"

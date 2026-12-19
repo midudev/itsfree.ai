@@ -27,6 +27,10 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'Requesty is an OpenAI-compatible gateway: one key from app.requesty.ai/api-keys, base URL router.requesty.ai/v1. The free slice is 12 models priced $0 — Nemotron 3 Ultra, Super, Nano and Lightning, Laguna XS and M, Gemma 4 31B, Leanstral 1.5, Muse Glimmer and Ling 3.0 Tiny. Super, Ultra and Lightning go to 1M of context.',
 		'New organisations get 200 requests a day and 20 a minute, shared across every free model, reset daily, no card. Paying organisations jump to 1,000 a day. The rest of the 600+ catalogue is pay-as-you-go plus 5%. EU traffic can use router.eu.requesty.ai/v1.'
 	],
+	vaaya: [
+		'Vaaya is an OpenAI-compatible API (chat completions, responses and embeddings): one key from vaaya.ai/free-llm-api/key, base URL vaaya.ai/api/llm/v1. The free slice is four open-weight models: GPT-OSS 120B, DeepSeek V4 Flash (1M context), Gemma 4 26B (images in) and GPT-OSS 20B, plus Qwen3 Embedding 8B, Kokoro 82M speech and Whisper Large v3 Turbo transcription.',
+		'Sign-up is free with no card; the key needs a GitHub account at least 90 days old. 200,000 tokens a day and 30 requests a minute per account, reset at midnight IST. Prompts are not used to train models. The same key calls paid models once you add credit.'
+	],
 	'vercel-ai-gateway': [
 		'Vercel AI Gateway is one OpenAI-compatible URL in front of hundreds of models, at the provider’s list price with no markup. Every team gets $5 of credits a month on the Free Tier subset — GPT-OSS 120B, GPT-5.4 Mini, Gemma 4 31B, Gemini 2.5 Flash, Qwen 3.8 Flash Next, GLM 5.3 Flash, Kimi K2.7 Code, MiniMax M3, Nemotron 3 Super, Llama 4 Maverick, Grok 4.6, DeepSeek V3.2 Thinking. Email, no card. Base https://ai-gateway.vercel.sh/v1, key AI_GATEWAY_API_KEY.',
 		'The credit starts on the first request and refreshes monthly. Buy extra credits and the monthly $5 stops — you move to the paid tier. Free-tier requests are rate-limited per model (429 if you burst). Claude Opus/Sonnet 5, Gemini 3.7 and GPT-5.6 are not on that subset. The live filter is vercel.com/ai-gateway/models?freeTier=true.'
