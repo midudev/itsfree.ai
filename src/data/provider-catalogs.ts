@@ -542,6 +542,15 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 		{ id: 'nvidia/muse-glimmer-30b', name: 'muse-glimmer-30b' },
 		{ id: 'nvidia/nemotron-3.5-lightning-30b-a3b', name: 'nemotron-3.5-lightning-30b-a3b' },
 	],
+	"vaaya": [
+		{ id: 'openai/gpt-oss-120b:free', name: 'GPT-OSS 120B' },
+		{ id: 'deepseek/deepseek-v4-flash:free', name: 'DeepSeek V4 Flash' },
+		{ id: 'google/gemma-4-26b-a4b-it:free', name: 'Gemma 4 26B' },
+		{ id: 'openai/gpt-oss-20b:free', name: 'GPT-OSS 20B' },
+		{ id: 'qwen/qwen3-embedding-8b:free', name: 'Qwen3 Embedding 8B' },
+		{ id: 'hexgrad/kokoro-82m:free', name: 'Kokoro 82M' },
+		{ id: 'openai/whisper-large-v3-turbo:free', name: 'Whisper Large v3 Turbo' },
+	],
 	"vercel-ai-gateway": [
 		{ id: 'openai/gpt-oss-120b', name: 'GPT-OSS 120B' },
 		{ id: 'openai/gpt-5.4-mini', name: 'GPT-5.4 Mini' },
