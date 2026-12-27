@@ -180,6 +180,10 @@
 			"src": "/icons/siliconflow.png",
 			"tone": "dark"
 		},
+		"tokenharbor": {
+			"src": "/icons/tokenharbor.png",
+			"tone": "light"
+		},
 		"tokenizer": {
 			"src": "/icons/tokenizer.png",
 			"tone": "light"

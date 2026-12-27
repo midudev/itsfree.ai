@@ -71,6 +71,10 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'SambaNova Cloud runs seven models on its own RDU chips: Llama 3.3 70B, DeepSeek V3.1 and V3.2, MiniMax M2.7 and M3, Gemma 4 31B and GPT-OSS 120B. Fast when it answers; the free ceiling is tight — 20 requests a minute, 20 a day, 200K tokens a day.',
 		'Email, no card. MiniMax M3 takes the window to 1M. R1 left the catalogue in April 2026. OpenAI-compatible. Use it when you want those weights on custom silicon, not when you need volume.'
 	],
+	tokenharbor: [
+		'Token Harbor is a gateway: one key, one balance and 105 models behind https://tokenharbor.ai/v1, with an Anthropic-shaped /v1/messages alongside the OpenAI one. The current free ids are DeepSeek V4.1 Flash, DeepSeek V4 Flash, MiMo V2.6 Flash and MiMo V2.5 — all four at 1M of context — and the line-up rotates.',
+		'An account is an email away and no card is asked for. The free allowance is a share of list price rather than a token count, it resets on a personal rolling 7-day window that starts with your first request, and free models are off until you opt in under Data & privacy. Opted-in free prompts may be kept and read by staff, so treat them as public. Free accounts also cap a request at 4 MB.'
+	],
 	'ollama-cloud': [
 		'Ollama Cloud is the same model names and client you already use locally, pointed at someone else’s GPU. ollama run gpt-oss:120b-cloud after ollama signin, or call api.ollama.com/v1 with a key.',
 		'Nineteen models on the live list, including DeepSeek V4, MiniMax M3, GLM 5.x and Kimi K3. The free slice is monthly starter credits on the starter models, one concurrent request — session and weekly caps are gone. Switching from local is a host change.'

@@ -300,6 +300,18 @@ export const RESOURCES: Resource[] = [
 		openaiCompatible: true
 	},
 	{
+		id: 'tokenharbor',
+		name: 'Token Harbor',
+		url: 'https://tokenharbor.ai',
+		description: 'A gateway with a free allowance on a rotating line-up. Free models are opt-in and need no card.',
+		category: 'api',
+		quota: 'Free allowance, resets every 7 days',
+		limits: ['60 requests/minute', '1,800 requests/hour', '1M context', '4 free models'],
+		models: ['deepseek-v4-flash'],
+		noCard: true,
+		openaiCompatible: true
+	},
+	{
 		id: 'ollama',
 		name: 'Ollama',
 		url: 'https://ollama.com',
