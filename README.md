@@ -19,15 +19,15 @@ The catalog is TypeScript, not a CMS. Edit the files; the pages follow.
 
 ## Develop
 
-Node 24+ and [pnpm](https://pnpm.io).
+Node 24+ and [Bun](https://bun.sh).
 
 ```sh
-pnpm install
-pnpm dev
+bun install
+bun run dev
 ```
 
 ```sh
-pnpm build
+bun run build
 ```
 
-`pnpm og` and `pnpm favicons` rebuild the share cards and the icon set. Only needed when the catalog or the mark changes.
+`bun run og` and `bun run favicons` rebuild the share cards and the icon set. Only needed when the catalog or the mark changes.

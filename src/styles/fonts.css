@@ -1,5 +1,5 @@
 /* Subset to the characters this site prints — see scripts/build-fonts.py.
-   Regenerate with `pnpm fonts`; it rewrites each unicode-range below too. */
+   Regenerate with `bun run fonts`; it rewrites each unicode-range below too. */
 
 /* Geist Sans Variable */
 @font-face {
