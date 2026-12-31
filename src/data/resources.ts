@@ -300,6 +300,18 @@ export const RESOURCES: Resource[] = [
 		openaiCompatible: true
 	},
 	{
+		id: 'jarbird',
+		name: 'Jarbird',
+		url: 'https://jarbird.com/',
+		description: 'OpenRouter-compatible API for Claude and GPT at lower cost, with free starter credits.',
+		category: 'api',
+		quota: 'Free starter credits',
+		limits: ['Prepaid USDC or USDT', 'No monthly subscription', 'OpenRouter list price cap'],
+		models: ['gpt-oss-120b'],
+		noCard: true,
+		openaiCompatible: true
+	},
+	{
 		id: 'ollama',
 		name: 'Ollama',
 		url: 'https://ollama.com',
