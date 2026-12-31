@@ -606,6 +606,19 @@ export const PROVIDERS: Record<string, Provider> = {
 		docsUrl: 'https://github.com/ggml-org/llama.cpp/tree/master/tools/server',
 		gotchas: ['Launch the server first: `llama-server -hf ggml-org/gpt-oss-120b-GGUF`.']
 	},
+	jarbird: {
+		baseUrl: 'https://jarbird.com/api/v1',
+		apiKeyUrl: 'https://jarbird.com/',
+		envVar: 'JARBIRD_API_KEY',
+		exampleModel: 'gpt-oss-120b',
+		requirement: 'email',
+		openaiCompatible: true,
+		docsUrl: 'https://jarbird.com/docs/',
+		gotchas: [
+			'Free starter credits; paid usage is prepaid USDC or USDT with no subscription.',
+			'Charges are capped at OpenRouter list price.'
+		]
+	},
 	jan: {
 		baseUrl: 'http://localhost:1337/v1',
 		apiKeyUrl: 'https://jan.ai/download',
