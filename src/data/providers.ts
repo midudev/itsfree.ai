@@ -483,21 +483,6 @@ export const PROVIDERS: Record<string, Provider> = {
 		openaiCompatible: true,
 		gotchas: ['Model ids are prefixed with hf: and point straight at a Hugging Face repo.']
 	},
-	ai21: {
-		baseUrl: 'https://api.ai21.com/studio/v1',
-		apiKeyUrl: 'https://studio.ai21.com/account/api-key',
-		envVar: 'AI21_API_KEY',
-		exampleModel: 'jamba-mini-2',
-		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 2,
-		maxContext: '256K',
-		rateLimit: '$10 of credits for 3 months',
-		modalities: ['text'],
-		openaiCompatible: true,
-		sdk: { id: 'ai21', name: 'AI21 SDK', pip: 'ai21' },
-		gotchas: ['The /studio/v1/models listing now returns 410. Use the current Jamba ids from the console.']
-	},
 	nscale: {
 		baseUrl: 'https://inference.api.nscale.com/v1',
 		apiKeyUrl: 'https://console.nscale.com/',

@@ -260,25 +260,6 @@ response = dashscope.Generation.call(
 print(response.output.choices[0].message.content)`
 		}
 	],
-	ai21: (provider) => [
-		{
-			label: 'Python · SDK',
-			lang: 'python',
-			install: 'pip install ai21',
-			code: `import os
-from ai21 import AI21Client
-from ai21.models.chat import ChatMessage
-
-client = AI21Client(api_key=os.environ["${provider.envVar}"])
-
-response = client.chat.completions.create(
-    model="${provider.exampleModel}",
-    messages=[ChatMessage(role="user", content="Explain closures in one paragraph.")],
-)
-
-print(response.choices[0].message.content)`
-		}
-	],
 	mlx: (provider) => [
 		{
 			label: 'Python · mlx-lm',

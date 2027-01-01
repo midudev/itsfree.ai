@@ -603,18 +603,6 @@ export const RESOURCES: Resource[] = [
 		openaiCompatible: true
 	},
 	{
-		id: 'ai21',
-		name: 'AI21 Labs',
-		url: 'https://studio.ai21.com/account/api-key',
-		description: 'Jamba, the hybrid Mamba-Transformer that stays cheap on very long documents.',
-		category: 'api',
-		quota: '$10 of credits for 3 months',
-		limits: ['256K context', '2 models'],
-		models: ['jamba'],
-		noCard: true,
-		openaiCompatible: true
-	},
-	{
 		id: 'siliconflow',
 		name: 'SiliconFlow',
 		url: 'https://cloud.siliconflow.cn/account/ak',

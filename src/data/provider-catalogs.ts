@@ -26,10 +26,6 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 		{ id: 'agnes-2.0-flash', name: 'Agnes 2.0 Flash' },
 		{ id: 'agnes-2.0', name: 'Agnes 2.0' },
 	],
-	"ai21": [
-		{ id: 'jamba-mini-2', name: 'Jamba Mini 2' },
-		{ id: 'jamba-large-1.6', name: 'Jamba Large 1.6' },
-	],
 	"aion-labs": [
 		{ id: 'aion-labs/aion-2.0', name: 'Aion 2.0' },
 		{ id: 'aion-labs/aion-3.0', name: 'Aion 3.0' },
@@ -600,7 +596,6 @@ const ALIASES: Array<[RegExp, string]> = [
 	[/kimi-k[23]/, 'kimi-k2'],
 	[/glm-5/, 'glm-5'],
 	[/command-a/, 'command-a'],
-	[/jamba/, 'jamba'],
 	[/mistral-small/, 'mistral-small'],
 	[/qwen2?\.?5-coder|qwen-coder|qwen3-coder/, 'qwen-coder'],
 ]

@@ -91,10 +91,6 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'SiliconFlow hosts Chinese open weights. The China console registers with SMS to a mainland number; identity verification then unlocks a small standing free set. DeepSeek-R1 and DeepSeek-V3 on this host are paid. Caps are per model, shown in the console, not a global 30 RPM.',
 		'OpenAI-compatible at api.siliconflow.cn/v1, 131K of context. A Chinese platform; expect the console in that language. Fine if the specific free weights are what you want.'
 	],
-	ai21: [
-		'AI21 Labs is the Israeli lab behind Jamba, a hybrid Mamba-Transformer that stays cheap on long documents because it does not pay full Transformer cost on every token. 256K of context. New accounts get $10 of credits for three months.',
-		'Two models we track, OpenAI-compatible, no card to start. The old /studio/v1/models listing now returns 410 — pick the current Jamba id from the console. Use it when the document is the point, not when you want a general chat model.'
-	],
 	nscale: [
 		'Nscale is a European GPU cloud with serverless inference. New accounts get $5 of starter credit, then pay-as-you-go. There is no published RPM and no standing free catalogue of two models.',
 		'OpenAI-compatible at inference.api.nscale.com/v1, 128K context, no card to claim the credit. EU-hosted. Treat the five dollars as a trial, not a contract.'

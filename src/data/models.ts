@@ -365,17 +365,6 @@ export const MODELS: Model[] = [
 		tags: ['open weights', 'small', 'reasoning']
 	},
 	{
-		slug: 'jamba',
-		name: 'Jamba 1.5 Large',
-		vendor: 'ai21',
-		apiId: 'AI21-Jamba-1.5-Large',
-		description:
-			'A hybrid Mamba-Transformer. Unusually cheap on long documents thanks to its architecture.',
-		context: '256K',
-		openWeights: true,
-		tags: ['open weights', 'long context']
-	},
-	{
 		slug: 'nemotron',
 		name: 'Nemotron 3 Ultra',
 		vendor: 'nvidia',
