@@ -290,30 +290,6 @@ export const PROVIDERS: Record<string, Provider> = {
 		openaiCompatible: true,
 		docsUrl: 'https://api-docs.deepseek.com/'
 	},
-	huggingface: {
-		baseUrl: 'https://router.huggingface.co/v1',
-		apiKeyUrl: 'https://huggingface.co/settings/tokens',
-		envVar: 'HF_TOKEN',
-		exampleModel: 'zai-org/GLM-5.3-Flash',
-		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 135,
-		maxContext: '131K',
-		rateLimit: '$0.10 of credits per month',
-		modalities: ['text', 'code'],
-		openaiCompatible: true,
-		docsUrl: 'https://huggingface.co/docs/inference-providers',
-		sdk: {
-			id: 'huggingface',
-			name: 'Hugging Face Inference',
-			npm: '@huggingface/inference',
-			pip: 'huggingface_hub'
-		},
-		gotchas: [
-			'The router picks a provider for you; append :provider to a model id to pin one.',
-			'The free slice is a $0.10 monthly credit over the whole router, not a fixed list of 7 models.'
-		]
-	},
 	'cloud-modelscope': {
 		baseUrl: 'https://api-inference.modelscope.cn/v1',
 		apiKeyUrl: 'https://modelscope.cn/my/myaccesstoken',

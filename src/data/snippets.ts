@@ -175,39 +175,6 @@ response = client.chat(
 print(response.message.content[0].text)`
 		}
 	],
-	huggingface: (provider) => [
-		{
-			label: 'TypeScript · SDK',
-			lang: 'ts',
-			install: 'npm install @huggingface/inference',
-			code: `import { InferenceClient } from '@huggingface/inference'
-
-const client = new InferenceClient(process.env.${provider.envVar})
-
-const response = await client.chatCompletion({
-  model: '${provider.exampleModel}',
-  messages: [{ role: 'user', content: 'Explain closures in one paragraph.' }]
-})
-
-console.log(response.choices[0].message.content)`
-		},
-		{
-			label: 'Python · SDK',
-			lang: 'python',
-			install: 'pip install huggingface_hub',
-			code: `import os
-from huggingface_hub import InferenceClient
-
-client = InferenceClient(token=os.environ["${provider.envVar}"])
-
-response = client.chat_completion(
-    model="${provider.exampleModel}",
-    messages=[{"role": "user", "content": "Explain closures in one paragraph."}],
-)
-
-print(response.choices[0].message.content)`
-		}
-	],
 	cerebras: (provider) => [
 		{
 			label: 'TypeScript · SDK',

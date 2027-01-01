@@ -229,18 +229,6 @@ export const MODELS: Model[] = [
 		tags: ['open weights', 'multimodal', 'reasoning']
 	},
 	{
-		slug: 'qwen-3-6-27b',
-		name: 'Qwen 3.6 27B',
-		vendor: 'alibaba',
-		apiId: 'Qwen/Qwen3.6-27B',
-		family: 'qwen3',
-		description:
-			'The previous 27B Qwen. Groq shut it down in September 2026; Hugging Face still routes it on the monthly credits, at 262K.',
-		context: '262K',
-		openWeights: true,
-		tags: ['open weights', 'multimodal', 'reasoning']
-	},
-	{
 		slug: 'qwen-3-8-flash-next',
 		name: 'Qwen3.8-Flash-Next',
 		vendor: 'alibaba',

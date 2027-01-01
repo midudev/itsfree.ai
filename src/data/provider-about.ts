@@ -55,10 +55,6 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'DeepSeek serves V4 Flash, V4 Pro and an experimental Flash Vision model from the source. OpenAI-compatible (and Anthropic-compatible), with a granted balance on sign-up rather than a standing daily quota. After that it is pay-as-you-go. Limits flex with load.',
 		'1M of context, thinking or not on the same id — the old chat/reasoner split is gone. No card to start. If you want DeepSeek without going through a router, this is the door. Docs live at api-docs.deepseek.com.'
 	],
-	huggingface: [
-		'Hugging Face Inference Providers is a router in front of many hosts. One HF_TOKEN, one router.huggingface.co/v1 URL, and $0.10 of credit a month on the free account. The live router lists 135 model ids, not a fixed free seven.',
-		'The router picks a provider for you. Append :provider to a model id to pin one, so you are not surprised by who actually ran the call. The OpenAI-compatible path is chat only; embeddings and the rest go through the Hugging Face client.'
-	],
 	'cloud-modelscope': [
 		'ModelScope is Alibaba’s public model hub. The inference API puts a large free catalogue in front of you — 50 models on the live list, MiniMax M3, Qwen 3.8, DeepSeek V4 and GLM among them — at 2,000 requests a day, OpenAI-compatible.',
 		'Sign-up wants a phone number — often a Chinese one — before the inference key works. 1M context on the long models. If you specifically want Qwen from the source, Alibaba Model Studio is the other door; ModelScope is the wider zoo.'

@@ -249,18 +249,6 @@ export const RESOURCES: Resource[] = [
 		openaiCompatible: true
 	},
 	{
-		id: 'huggingface',
-		name: 'Hugging Face',
-		url: 'https://huggingface.co/settings/tokens',
-		description: 'Inference Providers: thousands of open models with monthly credits.',
-		category: 'api',
-		quota: '$0.10 of credits per month',
-		limits: ['131K context', '135 models on the router'],
-		models: ['llama-3-3-70b', 'qwen-coder', 'qwen-3-8-27b', 'qwen-3-6-27b', 'glm-5'],
-		noCard: true,
-		openaiCompatible: true
-	},
-	{
 		id: 'cloud-modelscope',
 		name: 'ModelScope',
 		url: 'https://modelscope.cn',

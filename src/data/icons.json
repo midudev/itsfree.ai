@@ -72,10 +72,6 @@
 			"src": "/icons/groq.svg",
 			"tone": "dark"
 		},
-		"huggingface": {
-			"src": "/icons/huggingface.png",
-			"tone": "light"
-		},
 		"huggingface-spaces": {
 			"src": "/icons/huggingface-spaces.png",
 			"tone": "light"
