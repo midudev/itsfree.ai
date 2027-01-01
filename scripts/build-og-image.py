@@ -48,12 +48,16 @@ def static_face(woff2_name, weight=None):
 
 sans_bold = static_face('geist-latin-wght-normal.woff2', 600)
 sans_regular = static_face('geist-latin-wght-normal.woff2', 400)
+sans_brand = static_face('geist-latin-wght-normal.woff2', 680)
+sans_domain = static_face('geist-latin-wght-normal.woff2', 450)
 mono = static_face('geist-mono-latin-wght-normal.woff2', 400)
 
 headline = ImageFont.truetype(sans_bold, 76)
 headline_sm = ImageFont.truetype(sans_bold, 56)
 body = ImageFont.truetype(sans_regular, 30)
 label = ImageFont.truetype(mono, 22)
+brand = ImageFont.truetype(sans_brand, 34)
+brand_domain = ImageFont.truetype(sans_domain, 34)
 figure = ImageFont.truetype(mono, 40)
 caption = ImageFont.truetype(mono, 20)
 
@@ -94,17 +98,19 @@ def asterisk(draw, centre, reach, width, fill):
             draw.ellipse([x - width / 2, y - width / 2, x + width / 2, y + width / 2], fill=fill)
 
 
+def draw_tight(draw, x, baseline, text, font, fill):
+    """Text with the wordmark's -0.06em tracking, which Pillow has no option for."""
+    for char in text:
+        draw.text((x, baseline), char, font=font, fill=fill, anchor='ls')
+        x += draw.textlength(char, font=font) - font.size * 0.06
+    return x
+
+
 def draw_wordmark(draw):
-    asterisk(draw, (PAD + 17, PAD + 17), 15, 7, FG)
-    draw.text((PAD + 48, PAD + 2), "it's free", font=label, fill=FG)
-    mark_width = draw.textlength("it's free", font=label)
-    draw.text((PAD + 48 + mark_width, PAD + 2), '*', font=label, fill=STAR)
-    draw.text(
-        (PAD + 48 + mark_width + draw.textlength('*', font=label), PAD + 2),
-        '.ai',
-        font=label,
-        fill=MUTED
-    )
+    """Same mark, weights and tracking as src/components/Wordmark.astro."""
+    asterisk(draw, (PAD + 15, PAD + 17), 15, 6, STAR)
+    x = draw_tight(draw, PAD + 44, PAD + 29, "it's free", brand, FG)
+    draw_tight(draw, x, PAD + 29, '.ai', brand_domain, MUTED)
 
 
 def draw_figures(draw, figures):
