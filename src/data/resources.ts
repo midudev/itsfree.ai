@@ -309,7 +309,7 @@ export const RESOURCES: Resource[] = [
 		category: 'local',
 		quota: 'Unlimited and private',
 		kind: 'Desktop app',
-		limits: ['Open source', 'Cross-platform'],
+		limits: ['Open source', 'Apple Silicon on Mac'],
 		models: ['llama-3-3-70b', 'qwen3'],
 		noCard: true,
 		noSignup: true
@@ -317,7 +317,7 @@ export const RESOURCES: Resource[] = [
 	{
 		id: 'gpt4all',
 		name: 'GPT4All',
-		url: 'https://gpt4all.io',
+		url: 'https://www.nomic.ai/gpt4all',
 		description: 'Chat with your documents locally, nothing ever leaves the laptop.',
 		category: 'local',
 		quota: 'Unlimited and private',
@@ -333,7 +333,7 @@ export const RESOURCES: Resource[] = [
 		url: 'https://opencode.ai',
 		description: 'Coding agent in your terminal. Point it at any free API on this list.',
 		category: 'coding',
-		quota: 'Free models via OpenCode Zen',
+		quota: 'Free models inside OpenCode',
 		limits: ['1M context', 'Open source', 'Bring your own key'],
 		models: ['glm-5', 'kimi-k2'],
 		noCard: true
@@ -342,7 +342,7 @@ export const RESOURCES: Resource[] = [
 		id: 'cline',
 		name: 'Cline',
 		url: 'https://cline.bot',
-		description: 'Autonomous agent inside VS Code. Bring your own free API key.',
+		description: 'Autonomous agent inside VS Code. Its team is joining Replit; the code stays open source.',
 		category: 'coding',
 		quota: 'Free extension',
 		limits: ['VS Code', 'Open source', 'Bring your own key'],
@@ -364,7 +364,7 @@ export const RESOURCES: Resource[] = [
 		id: 'continue',
 		name: 'Continue',
 		url: 'https://continue.dev',
-		description: 'Autocomplete and chat in your editor, pointed at your local or free model.',
+		description: 'Autocomplete and chat in your editor. Cursor bought it: 2.0 is the final release, still free to use.',
 		category: 'coding',
 		quota: 'Open source, zero cost',
 		limits: ['VS Code and JetBrains', 'Works with Ollama'],
@@ -390,7 +390,7 @@ export const RESOURCES: Resource[] = [
 		url: 'https://colab.research.google.com',
 		description: 'Free GPU in the browser for fine-tuning and experiments.',
 		category: 'chat',
-		quota: 'Free T4 GPU',
+		quota: 'Free GPU, when available',
 		limits: ['Limited sessions', 'Python notebooks'],
 		noCard: true
 	},
@@ -407,12 +407,12 @@ export const RESOURCES: Resource[] = [
 	},
 	{
 		id: 'lmarena',
-		name: 'LMArena',
-		url: 'https://lmarena.ai',
+		name: 'Arena (LMArena)',
+		url: 'https://arena.ai',
 		description: 'Compare two models blind and vote. The most honest way to pick one.',
 		category: 'tool',
 		quota: 'Free access',
-		limits: ['Frontier models', 'Elo ranking'],
+		limits: ['Frontier models', 'Arena Score'],
 		noCard: true,
 		noSignup: true
 	},
@@ -504,7 +504,7 @@ export const RESOURCES: Resource[] = [
 	{
 		id: 'llamafile',
 		name: 'llamafile',
-		url: 'https://github.com/Mozilla-Ocho/llamafile',
+		url: 'https://github.com/mozilla-ai/llamafile',
 		description: 'One file that is both the model and the runtime. Download, chmod +x, run. No install at all.',
 		category: 'local',
 		quota: 'Unlimited and private',
@@ -591,8 +591,7 @@ export const RESOURCES: Resource[] = [
 		id: 'lovie-freetokens',
 		name: 'Lovie FreeTokens',
 		url: 'https://www.lovie.co/freetools/freetokens',
-		description:
-			'Mac app that signs you up across 20 free providers and serves their keys on one local OpenAI endpoint.',
+		description: 'Mac app that signs you up with 10 free providers, takes keys for the rest and serves them on one local OpenAI endpoint.',
 		category: 'tool',
 		quota: '~162M tokens a month',
 		limits: ['20 providers', '~400 chat models', 'localhost:8787', 'macOS 14+'],

@@ -81,10 +81,10 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 	],
 	vllm: [
 		'vLLM is the serving engine production actually uses: PagedAttention, continuous batching, an OpenAI-compatible server on localhost:8000/v1. You bring the GPU.',
-		'`vllm serve Qwen/Qwen3-8B` and you are done. CUDA or ROCm; on a Mac reach for MLX instead. No quota, no key, nothing leaving the machine.'
+		'`vllm serve Qwen/Qwen3-8B` and you are done. CUDA or ROCm first, with TPU, CPU and Apple Silicon supported too; on a Mac, MLX is the simpler route. No quota, no key, nothing leaving the machine.'
 	],
 	mlx: [
-		'mlx-lm is Apple’s array framework pointed at language models. On an M-series Mac it is the fastest local path, because it uses unified memory instead of fighting for a discrete GPU.',
+		'mlx-lm is the language-model package on top of MLX, Apple’s array framework. On an M-series Mac it is the fastest local path, because it uses unified memory instead of fighting for a discrete GPU.',
 		'Apple Silicon only. `mlx_lm.server --model mlx-community/Qwen3-8B-4bit` serves OpenAI-compat on localhost:8080/v1. Context is whatever your unified memory holds.'
 	],
 	llamafile: [
@@ -100,7 +100,7 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'Same deal as Ollama — unlimited, private, your RAM is the ceiling — with a GUI and a built-in chat. Start the server before your editor tries to call it.'
 	],
 	'llama-cpp': [
-		'llama.cpp is the C++ engine almost every other local tool wraps. No Python, no dependencies beyond a compiler (or a release binary). `llama-server -hf ggml-org/gpt-oss-120b-GGUF` speaks OpenAI on port 8080.',
+		'llama.cpp is the C++ engine almost every other local tool wraps. No Python, no dependencies beyond a compiler (or a release binary). `llama-server -hf ggml-org/gpt-oss-120b-GGUF` speaks OpenAI on port 9931, or 8080 on builds from before October 2026.',
 		'Context is -c at launch. CPU, Metal, CUDA, ROCm. Use this when you want the metal, or when Ollama and LM Studio are too much app around the model.'
 	],
 	jan: [

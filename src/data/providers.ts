@@ -406,7 +406,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'VLLM_API_KEY',
 		exampleModel: 'Qwen/Qwen3-8B',
 		requirement: 'none',
-		verified: '2026-09-02',
+		verified: '2027-01-01',
 		maxContext: 'Set with --max-model-len',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text', 'vision'],
@@ -414,7 +414,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		docsUrl: 'https://docs.vllm.ai/',
 		gotchas: [
 			'Start the server first: `vllm serve Qwen/Qwen3-8B`.',
-			'Needs a CUDA or ROCm GPU; on a Mac reach for MLX instead.'
+			'Built for NVIDIA and AMD GPUs. Apple Silicon works through the vLLM-Metal plugin; MLX is the simpler route on a Mac.'
 		]
 	},
 	mlx: {
@@ -423,7 +423,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'MLX_API_KEY',
 		exampleModel: 'mlx-community/Qwen3-8B-4bit',
 		requirement: 'none',
-		verified: '2026-09-02',
+		verified: '2027-01-01',
 		maxContext: 'Whatever your unified memory allows',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text', 'vision'],
@@ -437,17 +437,19 @@ export const PROVIDERS: Record<string, Provider> = {
 	},
 	llamafile: {
 		baseUrl: 'http://localhost:8080/v1',
-		apiKeyUrl: 'https://github.com/Mozilla-Ocho/llamafile/releases',
+		apiKeyUrl: 'https://github.com/mozilla-ai/llamafile/releases',
 		envVar: 'LLAMAFILE_API_KEY',
 		exampleModel: 'LLaMA_CPP',
 		requirement: 'none',
-		verified: '2026-09-02',
+		verified: '2027-01-01',
 		maxContext: 'Set with -c at launch',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text'],
 		openaiCompatible: true,
-		docsUrl: 'https://github.com/Mozilla-Ocho/llamafile',
-		gotchas: ['`chmod +x model.llamafile && ./model.llamafile --server` and you are done.']
+		docsUrl: 'https://github.com/mozilla-ai/llamafile',
+		gotchas: [
+			'`chmod +x model.llamafile && ./model.llamafile --server` and you are done.'
+		]
 	},
 
 	// Local runtimes: same OpenAI shape, but the server is yours
@@ -457,14 +459,16 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'OLLAMA_API_KEY',
 		exampleModel: 'llama3.3',
 		requirement: 'none',
-		verified: '2026-09-02',
+		verified: '2027-01-01',
 		maxContext: 'Whatever your RAM allows',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text', 'image', 'code', 'vision', 'reasoning'],
 		openaiCompatible: true,
 		docsUrl: 'https://docs.ollama.com/',
 		sdk: { id: 'ollama', name: 'Ollama SDK', npm: 'ollama', pip: 'ollama' },
-		gotchas: ['Run `ollama pull llama3.3` once before the first request.']
+		gotchas: [
+			'Run `ollama pull llama3.3` once before the first request.'
+		]
 	},
 	'lm-studio': {
 		baseUrl: 'http://localhost:1234/v1',
@@ -472,27 +476,32 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'LM_STUDIO_API_KEY',
 		exampleModel: 'qwen3-8b',
 		requirement: 'none',
-		verified: '2026-09-02',
+		verified: '2027-01-01',
 		maxContext: 'Whatever your RAM allows',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text', 'vision'],
 		openaiCompatible: true,
 		docsUrl: 'https://lmstudio.ai/docs',
-		gotchas: ['Start the local server from the Developer tab before calling it.']
+		gotchas: [
+			'Start the local server from the Developer tab before calling it.'
+		]
 	},
 	'llama-cpp': {
-		baseUrl: 'http://localhost:8080/v1',
+		baseUrl: 'http://localhost:9931/v1',
 		apiKeyUrl: 'https://github.com/ggml-org/llama.cpp/releases',
 		envVar: 'LLAMA_CPP_API_KEY',
 		exampleModel: 'gpt-oss-120b',
 		requirement: 'none',
-		verified: '2026-09-02',
+		verified: '2027-01-01',
 		maxContext: 'Set with -c at launch',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text'],
 		openaiCompatible: true,
 		docsUrl: 'https://github.com/ggml-org/llama.cpp/tree/master/tools/server',
-		gotchas: ['Launch the server first: `llama-server -hf ggml-org/gpt-oss-120b-GGUF`.']
+		gotchas: [
+			'Launch the server first: `llama-server -hf ggml-org/gpt-oss-120b-GGUF`.',
+			'The default port moved from 8080 to 9931 in October 2026. Older builds and the Docker images still use 8080; set yours with --port.'
+		]
 	},
 	jan: {
 		baseUrl: 'http://localhost:1337/v1',
@@ -500,12 +509,12 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'JAN_API_KEY',
 		exampleModel: 'llama3.3-70b',
 		requirement: 'none',
-		verified: '2026-09-02',
+		verified: '2027-01-01',
 		maxContext: 'Whatever your RAM allows',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text'],
 		openaiCompatible: true,
-		docsUrl: 'https://jan.ai/docs'
+		docsUrl: 'https://docs.jan.ai/'
 	}
 }
 
