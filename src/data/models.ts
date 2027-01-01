@@ -155,7 +155,7 @@ export const MODELS: Model[] = [
 		vendor: 'deepseek',
 		apiId: 'deepseek-v4-flash',
 		description:
-			'The current DeepSeek family: V4 Flash and V4 Pro, 1M of context, thinking as a switch rather than a second model.',
+			'The current DeepSeek family: V4 Flash, V4.1 Flash and V4 Pro, 1M of context, thinking as a switch rather than a second model.',
 		context: '1M',
 		openWeights: true,
 		tags: ['open weights', 'reasoning', 'long context']
@@ -167,7 +167,7 @@ export const MODELS: Model[] = [
 		apiId: 'deepseek-v4-flash',
 		family: 'deepseek-v4',
 		description:
-			'The current DeepSeek workhorse: 1M of context, thinking as a switch. Official id deepseek-v4-flash; AMD serves DeepSeek-V4-Flash-0731. Free on Vaaya (`:free`).',
+			'The current DeepSeek workhorse: 1M of context, thinking as a switch. Official id deepseek-v4-flash; AMD serves DeepSeek-V4-Flash-0731.',
 		context: '1M',
 		openWeights: true,
 		tags: ['open weights', 'reasoning', 'long context']

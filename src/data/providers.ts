@@ -162,7 +162,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		gotchas: [
 			'The key needs a GitHub account at least 90 days old, one free key per GitHub account. No card.',
 			'The 200,000 tokens a day are shared across the four chat models and reset at midnight IST (18:30 UTC). Embeddings (1,000,000 tokens a day), speech (5,000 characters) and transcription (30 minutes) have their own daily allowances.',
-			'vaaya/free points at GPT-OSS 120B and falls back to DeepSeek V4 Flash. Paid models on the same key need prepaid credit. Free models are not served in mainland China.'
+			'vaaya/free points at DeepSeek V4.1 Flash. Paid models on the same key need prepaid credit. Free models are not served in mainland China.'
 		]
 	},
 	'vercel-ai-gateway': {

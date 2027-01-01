@@ -178,12 +178,12 @@ export const RESOURCES: Resource[] = [
 	{
 		id: 'vaaya',
 		name: 'Vaaya',
-		url: 'https://vaaya.ai/free-llm-api?utm_source=github&utm_medium=list&utm_campaign=free-llm-api&utm_content=itsfree',
-		description: 'Free OpenAI-compatible key for GPT-OSS, DeepSeek V4 Flash and Gemma 4. 200,000 tokens a day, no card, plus free embeddings, speech and transcription.',
+		url: 'https://vaaya.ai/free-llm-api',
+		description: 'Free OpenAI-compatible key for GPT-OSS, DeepSeek V4.1 Flash and Gemma 4. 200,000 tokens a day, no card, plus free embeddings, speech and transcription.',
 		category: 'api',
 		quota: '200,000 tokens per day',
 		limits: ['30 requests/minute', '1M context', '4 free models'],
-		models: ['gpt-oss-120b', 'deepseek-v4-flash', 'gpt-oss-20b'],
+		models: ['gpt-oss-120b', 'gpt-oss-20b', 'deepseek-v4'],
 		noCard: true,
 		openaiCompatible: true
 	},

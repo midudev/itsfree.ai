@@ -527,7 +527,7 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 	],
 	"vaaya": [
 		{ id: 'openai/gpt-oss-120b:free', name: 'GPT-OSS 120B' },
-		{ id: 'deepseek/deepseek-v4-flash:free', name: 'DeepSeek V4 Flash' },
+		{ id: 'deepseek/deepseek-v4.1-flash:free', name: 'DeepSeek V4.1 Flash' },
 		{ id: 'google/gemma-4-26b-a4b-it:free', name: 'Gemma 4 26B' },
 		{ id: 'openai/gpt-oss-20b:free', name: 'GPT-OSS 20B' },
 		{ id: 'qwen/qwen3-embedding-8b:free', name: 'Qwen3 Embedding 8B' },
