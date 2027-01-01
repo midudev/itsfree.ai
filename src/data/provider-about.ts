@@ -53,7 +53,7 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 	],
 	'cloud-modelscope': [
 		'ModelScope is Alibaba’s public model hub. Its inference API, OpenAI-compatible, now runs on daily credits instead of a flat 2,000 requests: 200 for logging in and 50 more with Alibaba Cloud linked. A call costs 0.5, 1 or 2 credits, so the day is worth about 125 to 500 calls.',
-		'We count 29 models served on those credits, Qwen 3.8 27B, Qwen4 35B, DeepSeek V4.1 Flash and GLM 4.7 Flash among them. Sign-up wants a phone number, and the API wants a linked Alibaba Cloud account with its identity check done, which is hard to pass from outside China.'
+		'We count 29 models served on those credits, Qwen 3.8 27B, Qwen4 35B, DeepSeek V4.1 Flash and GLM 4.7 Flash among them. Sign-up wants a phone number, and the API wants a linked Alibaba Cloud account with its identity check done, which goes through a verified Alipay account.'
 	],
 	zai: [
 		'Z.ai is Zhipu’s API, the lab behind GLM. Six models are free: GLM 4.7 Flash for text, GLM 4.6V Flash and 4.1V Thinking Flash for vision, GLM 4 Flash, CogView 3 Flash for images and CogVideoX Flash for video. OpenAI-compatible at open.bigmodel.cn/api/paas/v4.',
@@ -84,7 +84,7 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'`vllm serve Qwen/Qwen3-8B` and you are done. CUDA or ROCm first, with TPU, CPU and Apple Silicon supported too; on a Mac, MLX is the simpler route. No quota, no key, nothing leaving the machine.'
 	],
 	mlx: [
-		'mlx-lm is the language-model package on top of MLX, Apple’s array framework. On an M-series Mac it is the fastest local path, because it uses unified memory instead of fighting for a discrete GPU.',
+		'mlx-lm is the language-model package on top of MLX, Apple’s array framework. It is built for M-series Macs and uses their unified memory instead of fighting for a discrete GPU.',
 		'Apple Silicon only. `mlx_lm.server --model mlx-community/Qwen3-8B-4bit` serves OpenAI-compat on localhost:8080/v1. Context is whatever your unified memory holds.'
 	],
 	llamafile: [
