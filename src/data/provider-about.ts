@@ -127,16 +127,4 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'Jan is an open-source ChatGPT-shaped desktop app that runs 100% offline. The local server is localhost:1337/v1, OpenAI-compatible, so editors can talk to it the same way they talk to LM Studio.',
 		'Download, pick a model, chat. No account. The point is the UI, not a new engine — under the hood it is still local weights on your machine.'
 	],
-	'aion-labs': [
-		'Aion Labs is an Israeli lab whose models are tuned for roleplay and long-form character work. The live list is four ids: aion-2.0, aion-3.0, aion-3.0-mini and aion-rp-llama-3.1-8b. aion-2-5 is gone. OpenAI-compatible at api.aionlabs.ai/v1.',
-		'The free tier is 15 requests a minute and 20,000 tokens a day — both the per-minute and the daily cap, so a chatty session burns the day fast. Higher tiers unlock when you top up credits.'
-	],
-	'agnes-ai': [
-		'Agnes AI is a multimodal API: language, image generation and video behind one OpenAI-compatible hub at apihub.agnes-ai.com/v1. agnes-2.5-flash is the current default for coding, tool calling and agent work.',
-		'Sign-up, no card for the Flash line. The published chat cap is 30 requests a minute (20 effective). Image and video Flash endpoints are billed at $0 in the current public price list. Confirm the console before you depend on a limit.'
-	],
-	glhf: [
-		'glhf.chat runs open Hugging Face models on autoscaling GPUs and exposes them as an OpenAI-compatible API. Model ids are prefixed with hf: and point at a repo — paste a Hugging Face path rather than picking from a fixed menu.',
-		'Two models on the free list we track, 131K context, unlimited on those. The service started as “free while we figure out pricing”; treat capacity as a courtesy, not an SLA.'
-	]
 }

@@ -407,32 +407,6 @@ export const PROVIDERS: Record<string, Provider> = {
 			'Free ids can be promotional and go away.'
 		]
 	},
-	'aion-labs': {
-		baseUrl: 'https://api.aionlabs.ai/v1',
-		apiKeyUrl: 'https://www.aionlabs.ai',
-		envVar: 'AION_API_KEY',
-		exampleModel: 'aion-labs/aion-3.0',
-		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 4,
-		maxContext: '131K',
-		rateLimit: '15 requests/minute, 20K tokens/day',
-		modalities: ['text'],
-		openaiCompatible: true
-	},
-	'agnes-ai': {
-		baseUrl: 'https://apihub.agnes-ai.com/v1',
-		apiKeyUrl: 'https://platform.agnes-ai.com/settings/apiKeys',
-		envVar: 'AGNES_API_KEY',
-		exampleModel: 'agnes-2.5-flash',
-		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 5,
-		maxContext: '256K',
-		rateLimit: '30 requests/minute',
-		modalities: ['text', 'image', 'video', 'vision'],
-		openaiCompatible: true
-	},
 	alibaba: {
 		baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
 		apiKeyUrl: 'https://bailian.console.alibabacloud.com/?apiKey=1',
@@ -468,20 +442,6 @@ export const PROVIDERS: Record<string, Provider> = {
 			'The China console (siliconflow.cn) registers with an SMS to a mainland number. Identity verification unlocks the standing free set.',
 			'DeepSeek-R1 and DeepSeek-V3 on SiliconFlow are paid. The standing free set is smaller open weights after KYC.'
 		]
-	},
-	glhf: {
-		baseUrl: 'https://glhf.chat/api/openai/v1',
-		apiKeyUrl: 'https://glhf.chat/',
-		envVar: 'GLHF_API_KEY',
-		exampleModel: 'hf:meta-llama/Meta-Llama-3.1-70B-Instruct',
-		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 2,
-		maxContext: '131K',
-		rateLimit: 'Unlimited on the free models',
-		modalities: ['text'],
-		openaiCompatible: true,
-		gotchas: ['Model ids are prefixed with hf: and point straight at a Hugging Face repo.']
 	},
 	nscale: {
 		baseUrl: 'https://inference.api.nscale.com/v1',

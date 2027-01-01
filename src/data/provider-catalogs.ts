@@ -19,19 +19,6 @@ export interface CatalogRow extends CatalogModel {
 }
 
 export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
-	"agnes-ai": [
-		{ id: 'agnes-2.5-flash', name: 'Agnes 2.5 Flash' },
-		{ id: 'agnes-2.5-flash-image', name: 'Agnes 2.5 Flash Image' },
-		{ id: 'agnes-2.5-flash-video', name: 'Agnes 2.5 Flash Video' },
-		{ id: 'agnes-2.0-flash', name: 'Agnes 2.0 Flash' },
-		{ id: 'agnes-2.0', name: 'Agnes 2.0' },
-	],
-	"aion-labs": [
-		{ id: 'aion-labs/aion-2.0', name: 'Aion 2.0' },
-		{ id: 'aion-labs/aion-3.0', name: 'Aion 3.0' },
-		{ id: 'aion-labs/aion-3.0-mini', name: 'Aion 3.0 Mini' },
-		{ id: 'aion-labs/aion-rp-llama-3.1-8b', name: 'Aion RP Llama 3.1 8B' },
-	],
 	"alibaba": [
 		{ id: 'qwen3.7-plus', name: 'Qwen 3.7 Plus' },
 		{ id: 'qwen3.6-plus', name: 'Qwen 3.6 Plus' },
@@ -194,10 +181,6 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 		{ id: 'deepseek-v4-flash', name: 'DeepSeek V4 Flash' },
 		{ id: 'deepseek-v4-pro', name: 'DeepSeek V4 Pro' },
 		{ id: 'deepseek-v4-flash-vision-exp', name: 'DeepSeek V4 Flash Vision' },
-	],
-	"glhf": [
-		{ id: 'hf:meta-llama/Meta-Llama-3.1-70B-Instruct', name: 'Llama 3.1 70B' },
-		{ id: 'hf:meta-llama/Meta-Llama-3.1-8B-Instruct', name: 'Llama 3.1 8B' },
 	],
 	"google-ai-studio": [
 		{ id: 'gemini-helium', name: 'Gemini Helium' },
