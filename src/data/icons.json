@@ -96,10 +96,6 @@
 			"src": "/icons/llamafile.svg",
 			"tone": "dark"
 		},
-		"llm7": {
-			"src": "/icons/llm7.svg",
-			"tone": "dark"
-		},
 		"lm-studio": {
 			"src": "/icons/lm-studio.png",
 			"tone": "dark"

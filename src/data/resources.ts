@@ -224,19 +224,6 @@ export const RESOURCES: Resource[] = [
 		openaiCompatible: true
 	},
 	{
-		id: 'llm7',
-		name: 'LLM7.io',
-		url: 'https://llm7.io',
-		description: 'No sign-up: grab the base URL and start calling the model.',
-		category: 'api',
-		quota: '10 requests/minute (40 with a token)',
-		limits: ['5 turbo models', 'Token opcional'],
-		models: ['gpt-oss-120b'],
-		noCard: true,
-		noSignup: true,
-		openaiCompatible: true
-	},
-	{
 		id: 'deepseek',
 		name: 'DeepSeek',
 		url: 'https://platform.deepseek.com/api_keys',

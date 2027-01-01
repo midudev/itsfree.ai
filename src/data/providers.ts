@@ -255,23 +255,6 @@ export const PROVIDERS: Record<string, Provider> = {
 			'Cohere’s own v2 endpoint lives at /v2 — /compatibility/v1 is the OpenAI-shaped one.'
 		]
 	},
-	llm7: {
-		baseUrl: 'https://api.llm7.io/v1',
-		apiKeyUrl: 'https://token.llm7.io',
-		envVar: 'LLM7_API_KEY',
-		exampleModel: 'gpt-oss',
-		requirement: 'none',
-		verified: '2026-09-02',
-		freeModels: 5,
-		maxContext: '1M',
-		rateLimit: '10 requests/minute anonymous, 40 requests/minute with a token',
-		modalities: ['text', 'image', 'audio', 'video', 'pdf', 'code', 'vision', 'reasoning'],
-		openaiCompatible: true,
-		gotchas: [
-			'Works with the placeholder key "unused" if you never grab a token.',
-			'Anonymous traffic is the turbo set only: codestral-latest, gemma4:31b, gpt-oss (GPT-OSS 120B), minimax-m2.7, mistral-Nemo-Instruct-2407.'
-		]
-	},
 	deepseek: {
 		baseUrl: 'https://api.deepseek.com/v1',
 		apiKeyUrl: 'https://platform.deepseek.com/api_keys',

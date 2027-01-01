@@ -47,10 +47,6 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'Cohere’s Command models are built for RAG: embeddings, rerank and long-document chat on one key. The trial key needs no card and opens every Cohere model, Embed 5, Rerank 5, Parse and Transcribe included, but it is licensed for prototypes, not production.',
 		'1,000 calls a month and 20 a minute per chat model. Command A+ (command-a-plus-05-2026) is the current flagship at 128K; Command A (command-a-03-2025) reaches 256K. The OpenAI-shaped path is /compatibility/v1; Cohere’s own API lives at /v2.'
 	],
-	llm7: [
-		'LLM7.io is an independent gateway: grab https://api.llm7.io/v1 and you can call it with the placeholder key “unused” — no account, no email. That is the point.',
-		'Anonymous traffic is 10 requests a minute on the turbo set: gpt-oss, Gemma 4 31B, MiniMax M2.7, Codestral and Mistral Nemo. A free token from token.llm7.io lifts it to 40 a minute and opens more ids. Fine for a first test.'
-	],
 	deepseek: [
 		'DeepSeek serves V4 Flash, V4 Pro and an experimental Flash Vision model from the source. OpenAI-compatible (and Anthropic-compatible), with a granted balance on sign-up rather than a standing daily quota. After that it is pay-as-you-go. Limits flex with load.',
 		'1M of context, thinking or not on the same id — the old chat/reasoner split is gone. No card to start. If you want DeepSeek without going through a router, this is the door. Docs live at api-docs.deepseek.com.'

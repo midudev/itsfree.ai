@@ -254,13 +254,6 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 		{ id: 'nvidia/nemotron-3-super-120b-a12b:free', name: 'Nemotron 3 Super' },
 		{ id: 'openrouter/free', name: 'OpenRouter Free Models Router' },
 	],
-	"llm7": [
-		{ id: 'gpt-oss', name: 'GPT-OSS 120B' },
-		{ id: 'gemma4:31b', name: 'Gemma 4 31B' },
-		{ id: 'minimax-m2.7', name: 'MiniMax M2.7' },
-		{ id: 'codestral-latest', name: 'Codestral' },
-		{ id: 'mistral-Nemo-Instruct-2407', name: 'Mistral Nemo' },
-	],
 	"nebius": [
 		{ id: 'meta-llama/Llama-3.3-70B-Instruct', name: 'Llama 3.3 70B' },
 	],
@@ -605,4 +598,3 @@ export function homepageChips(providerId: string, featured: CatalogModel[] = [])
 			vendor: row.vendor
 		}))
 }
-
