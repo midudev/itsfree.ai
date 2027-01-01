@@ -1,4 +1,6 @@
 ---
+import Wordmark from './Wordmark.astro';
+
 interface Props {
 	/** Route of the page rendering the header; that link is marked, not removed */
 	current?: 'home' | 'models' | 'local';
@@ -7,23 +9,23 @@ interface Props {
 const { current } = Astro.props;
 
 const LINKS = [
-	{ id: 'home', href: '/', label: 'resources' },
-	{ id: 'models', href: '/models/', label: 'models' },
-	{ id: 'local', href: '/?cat=local', label: 'local' }
+	{ id: 'home', href: '/', label: 'APIs' },
+	{ id: 'models', href: '/models/', label: 'Models' },
+	{ id: 'local', href: '/?cat=local', label: 'Local' }
 ];
 ---
 
 <header class="top">
 	<div class="wrap top-inner">
 		<a class="brand" href="/">
-			it's free<span class="star">*</span><span class="dot">.ai</span>
+			<Wordmark />
 		</a>
 		<nav class="nav">
 			{
 				LINKS.map((link) => (
 					<a
 						href={link.href}
-						class:list={{ 'is-current': link.id === current }}
+						data-nav={link.id}
 						aria-current={link.id === current ? 'page' : undefined}
 					>
 						{link.label}
@@ -43,7 +45,6 @@ const LINKS = [
 					></path>
 				</svg>
 			</a>
-			<a href="https://x.com/midudev" target="_blank" rel="noopener noreferrer">@midudev</a>
 		</nav>
 	</div>
 </header>
@@ -55,68 +56,52 @@ const LINKS = [
 		z-index: 10;
 		background: color-mix(in srgb, var(--bg) 82%, transparent);
 		backdrop-filter: blur(12px);
-		border-bottom: 1px solid var(--border);
 	}
 
 	.top-inner {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		height: 60px;
+		height: 68px;
 	}
 
 	.brand {
-		font-family: var(--font-mono);
-		font-size: 13px;
-		letter-spacing: -0.01em;
-	}
-
-	.brand .star {
-		color: var(--star);
-	}
-
-	.brand .dot {
-		color: var(--fg-faint);
+		display: flex;
 	}
 
 	.nav {
 		display: flex;
 		gap: 26px;
-		font-family: var(--font-mono);
-		font-size: 12px;
+		font-size: 14px;
+		font-weight: 500;
 		color: var(--fg-muted);
 	}
 
-	.nav a:hover {
-		color: var(--fg);
-	}
-
-	.github {
+	.nav a {
 		display: inline-flex;
 		align-items: center;
+		min-height: 40px;
 	}
 
-	/* You are already here, so the link is a label rather than a target */
-	.nav .is-current {
-		color: var(--star);
-		pointer-events: none;
+	.nav a:hover, .nav [aria-current] {
+		color: var(--fg);
 	}
 
 	@media (max-width: 640px) {
 		.top-inner {
 			gap: 12px;
-			height: 52px;
-		}
-
-		.brand {
-			flex: none;
-			font-size: 12px;
+			height: 58px;
 		}
 
 		.nav {
-			gap: 12px;
-			min-width: 0;
-			font-size: 11px;
+			gap: clamp(10px, 4vw, 22px);
+			font-size: 13px;
+		}
+	}
+
+	@media (max-width: 350px) {
+		.nav .github {
+			display: none;
 		}
 	}
 </style>

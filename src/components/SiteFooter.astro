@@ -1,4 +1,5 @@
 ---
+import Wordmark from './Wordmark.astro';
 import { LINK_GROUPS } from '../data/links';
 import { VERIFIED_SINCE } from '../data/providers';
 
@@ -34,7 +35,7 @@ const { mesh = false } = Astro.props;
 <footer class="foot">
 	<div class="wrap foot-inner">
 		<div class="about">
-			<p class="brand">it's free<span class="star">*</span><span class="dot">.ai</span></p>
+			<p class="brand"><Wordmark /></p>
 			<p class="blurb">
 				An open directory of every way to use an AI model without paying for it. Limits are re-checked
 				against each provider's own docs, and every entry links straight to the source.
@@ -143,17 +144,10 @@ const { mesh = false } = Astro.props;
 
 	.brand {
 		margin: 0 0 14px;
-		font-family: var(--font-mono);
-		font-size: 22px;
-		letter-spacing: -0.02em;
 	}
 
 	.star {
 		color: var(--star);
-	}
-
-	.dot {
-		color: var(--fg-faint);
 	}
 
 	.blurb {

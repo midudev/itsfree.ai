@@ -22,11 +22,9 @@ const { size = 22 } = Astro.props;
 		display: grid;
 		place-items: center;
 		flex: none;
-		width: var(--size);
+		width: calc(var(--size) * 0.6);
 		height: var(--size);
-		border-radius: 999px;
 		color: var(--star);
-		background: color-mix(in srgb, var(--star) 14%, transparent);
 	}
 
 	.sr {
