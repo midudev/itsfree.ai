@@ -2,12 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import HeroSpotlight from '../components/HeroSpotlight.astro';
 import ProviderTable from '../components/ProviderTable.astro';
 import RuntimeGrid from '../components/RuntimeGrid.astro';
 import ToolList from '../components/ToolList.astro';
 import { CATEGORIES, RESOURCES, resourcesOf } from '../data/resources';
-import { PROVIDERS, VERIFIED_SINCE } from '../data/providers';
+import { PROVIDERS } from '../data/providers';
 import { FAQ } from '../data/faq';
 import { itemListSchema } from '../lib/seo';
 
@@ -23,27 +22,14 @@ const tools = [...resourcesOf('toolbox')].sort((a, b) => {
 	return left - right
 })
 
-const total = RESOURCES.length;
-const freeModels = providers.reduce(
-	(sum, resource) => sum + (PROVIDERS[resource.id].freeModels ?? 0),
-	0
-);
-const noSignup = RESOURCES.filter((resource) => resource.noSignup).length;
 // The hardware checker earns a link from the local section, not just a row in it
 const hardwareCheck = RESOURCES.find((resource) => resource.id === 'can-i-run-ai')!;
 
-const stats = [
-	{ value: freeModels.toLocaleString('en-US'), label: 'free models' },
-	{ value: String(providers.length), label: 'providers' },
-	{ value: String(noSignup), label: 'need no account' },
-	{ value: String(runtimes.length), label: 'local runtimes' }
-];
-
 const FLAGS = [
-	{ id: 'noCard', label: 'no card' },
-	{ id: 'noSignup', label: 'no sign-up' },
-	{ id: 'openai', label: 'openai-compatible' },
-	{ id: 'pick', label: 'highlights' }
+	{ id: 'noCard', label: 'No card' },
+	{ id: 'noSignup', label: 'No sign-up' },
+	{ id: 'openai', label: 'OpenAI-compatible' },
+	{ id: 'pick', label: 'Highlights' }
 ];
 
 const title = 'Free AI APIs and models — every free tier, compared';
@@ -69,85 +55,46 @@ const providerListSchema = itemListSchema(
 	<SiteHeader current="home" />
 
 	<main>
-		<div class="wrap hero">
-			<div class="hero-copy">
-				<p class="eyebrow">Directory · verified since {VERIFIED_SINCE}</p>
-				<h1>Every free way to run an AI model.</h1>
-				<p class="lede">
-					Rate limits, context windows and base URLs for {providers.length} providers with a real free
-					tier — plus the runtimes that need no provider at all.
-				</p>
-
-				<dl class="stats">
-					{
-						stats.map((stat) => (
-							<div>
-								<dd>{stat.value}</dd>
-								<dt>{stat.label}</dt>
-							</div>
-						))
-					}
-				</dl>
+		<h1 class="sr-only">Free AI APIs, models and tools</h1>
+		<div class="wrap directory" role="search">
+			<div class="controls">
+				<label class="search">
+					<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<circle cx="10.5" cy="10.5" r="7"></circle>
+						<path d="m16 16 5 5" stroke-linecap="round"></path>
+					</svg>
+					<input id="q" type="search" placeholder="Search APIs, models…" autocomplete="off" aria-label="Search providers, models and tools" aria-keyshortcuts="/" />
+					<kbd>/</kbd>
+				</label>
+				<button class="filters" type="button" aria-label="Filters" title="Filters" aria-expanded="false" aria-controls="options">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+						<path d="M3 7h3m6 0h9M3 17h9m6 0h3"></path>
+						<circle cx="9" cy="7" r="3"></circle>
+						<circle cx="15" cy="17" r="3"></circle>
+					</svg>
+					<span data-active hidden></span>
+				</button>
 			</div>
-
-			<HeroSpotlight />
-		</div>
-
-		<div class="wrap">
-			<div class="console" role="search">
-				<span class="prompt">~/free-llm</span>
-				<span class="sigil">$</span>
-				<input
-					id="q"
-					type="search"
-					placeholder="filter"
-					autocomplete="off"
-					aria-label="Filter resources"
-				/>
-				<div class="chips" role="group" aria-label="Categories">
-					<button class="chip is-active" type="button" data-cat="all">all {total}</button>
-					{
-						CATEGORIES.map((category) => (
-							<button class="chip" type="button" data-cat={category.id} title={category.hint}>
-								{category.label.toLowerCase()}
-							</button>
-						))
-					}
-				</div>
-				<div class="chips" role="group" aria-label="Requirements">
-					{
-						FLAGS.map((flag) => (
-							<button class="chip" type="button" data-flag={flag.id}>
-								{flag.label}
-							</button>
-						))
-					}
-				</div>
-				<span class="count" aria-live="polite"><span data-count>{total}</span> results</span>
-				<button class="reset" type="button" data-reset hidden>clear</button>
+			<span class="sr-only" role="status" data-count></span>
+			<div id="options" hidden>
+				<select aria-label="Category">
+					<option value="all">All resources</option>
+					{CATEGORIES.map((category) => <option value={category.id}>{category.label}</option>)}
+				</select>
+				{FLAGS.map((flag) => (
+					<label><input type="checkbox" value={flag.id} />{flag.label}</label>
+				))}
+				<button class="reset" type="button" data-reset>Clear all</button>
 			</div>
 		</div>
 
-		<section class="wrap block" data-group="access">
-			<header class="block-head">
-				<div>
-					<h2>Free APIs</h2>
-					<p>Someone else's hardware, at no cost, sorted by how much they let you have.</p>
-				</div>
-				<span class="tally" data-group-count>{providers.length}</span>
-			</header>
+		<section class="wrap providers" data-group="access" aria-label="Free AI APIs">
 			<ProviderTable resources={providers} />
 		</section>
 
 		<section class="wrap block" data-group="local">
 			<header class="block-head">
-				<div>
-					<h2>Run it on your own machine</h2>
-					<p>
-						No quota, no key, no request leaving the laptop. Free forever, by definition — if the
-						model fits.
-					</p>
-				</div>
+				<h2>Local runtimes</h2>
 				<div class="head-aside">
 					<a class="head-link" href={hardwareCheck.url} target="_blank" rel="noopener noreferrer">
 						{'Which models fit my machine?'}
@@ -164,10 +111,7 @@ const providerListSchema = itemListSchema(
 
 		<section class="wrap block" data-group="toolbox">
 			<header class="block-head">
-				<div>
-					<h2>Around the models</h2>
-					<p>Free AI tooling that isn't a model: editors, playgrounds and the things that tell you what to pick.</p>
-				</div>
+				<h2>AI tools</h2>
 				<span class="tally" data-group-count>{tools.length}</span>
 			</header>
 			<ToolList resources={tools} />
@@ -179,10 +123,7 @@ const providerListSchema = itemListSchema(
 
 		<section class="wrap block">
 			<header class="block-head">
-				<div>
-					<h2>Questions people actually ask</h2>
-					<p>Short answers. The long ones live on each provider page.</p>
-				</div>
+				<h2>Frequently asked questions</h2>
 			</header>
 			<div class="faq">
 				{
@@ -205,102 +146,77 @@ const providerListSchema = itemListSchema(
 	const items = [...document.querySelectorAll<HTMLElement>('[data-resource]')];
 	const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
 	const input = document.querySelector<HTMLInputElement>('#q')!;
-	const catButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-cat]')];
-	const flagButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-flag]')];
-	const resetButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-reset]')];
-	const consoleReset = document.querySelector<HTMLButtonElement>('.console [data-reset]')!;
-	const countEl = document.querySelector<HTMLElement>('[data-count]')!;
-	const emptyEl = document.querySelector<HTMLElement>('[data-empty]')!;
+	const category = document.querySelector<HTMLSelectElement>('#options select')!;
+	const flags = [...document.querySelectorAll<HTMLInputElement>('#options input')];
+	const filters = document.querySelector<HTMLButtonElement>('.filters')!;
+	const options = document.querySelector<HTMLElement>('#options')!;
+	const active = document.querySelector<HTMLElement>('[data-active]')!;
+	const count = document.querySelector<HTMLElement>('[data-count]')!;
+	const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+	const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav]');
 
-	const state = { query: '', category: 'all', flags: new Set<string>() };
+	function toggleFilters(open: boolean) {
+		options.hidden = !open;
+		filters.setAttribute('aria-expanded', String(open));
+	}
 
 	function apply() {
-		const query = state.query.trim().toLowerCase();
+		const query = input.value.trim().toLowerCase();
+		const selected = flags.filter((flag) => flag.checked);
+		const activeCount = selected.length + Number(category.value !== 'all');
+		active.hidden = activeCount === 0;
+		active.textContent = String(activeCount);
+
 		let visible = 0;
-
+		let providers = 0;
 		for (const item of items) {
-			const matchesQuery = !query || item.dataset.search!.includes(query);
-			const matchesCategory = state.category === 'all' || item.dataset.category === state.category;
-			const matchesFlags = [...state.flags].every((flag) => item.dataset[flag] === 'true');
-			const show = matchesQuery && matchesCategory && matchesFlags;
-
-			item.hidden = !show;
-			if (show) visible++;
+			item.hidden =
+				!item.dataset.search!.includes(query) ||
+				(category.value !== 'all' && item.dataset.category !== category.value) ||
+				selected.some((flag) => item.dataset[flag.value] !== 'true');
+			if (!item.hidden) {
+				visible++;
+				if (item.dataset.category === 'api') providers++;
+			}
 		}
 
-		// A section disappears when none of its entries survive the filter
 		for (const group of groups) {
-			const shown = [...group.querySelectorAll<HTMLElement>('[data-resource]')].filter(
-				(item) => !item.hidden
-			).length;
+			const shown = group.querySelectorAll('[data-resource]:not([hidden])').length;
 			group.hidden = shown === 0;
 			const tally = group.querySelector<HTMLElement>('[data-group-count]');
 			if (tally) tally.textContent = String(shown);
 		}
 
-		countEl.textContent = String(visible);
-		emptyEl.hidden = visible > 0;
+		const current = category.value === 'local' ? 'local' : providers ? 'home' : null;
+		for (const link of navLinks) {
+			link.ariaCurrent = link.dataset.nav === current ? 'page' : null;
+		}
 
-		const dirty = Boolean(query) || state.category !== 'all' || state.flags.size > 0;
-		consoleReset.hidden = !dirty;
+		count.textContent = `${visible} ${visible === 1 ? 'result' : 'results'}`;
+		empty.hidden = visible > 0;
 
-		syncUrl(dirty);
-	}
-
-	function syncUrl(dirty: boolean) {
 		const params = new URLSearchParams();
-		if (state.query) params.set('q', state.query);
-		if (state.category !== 'all') params.set('cat', state.category);
-		for (const flag of state.flags) params.append('f', flag);
-		history.replaceState(null, '', dirty ? `?${params}` : location.pathname);
+		if (input.value) params.set('q', input.value);
+		if (category.value !== 'all') params.set('cat', category.value);
+		for (const flag of selected) params.append('f', flag.value);
+		history.replaceState(null, '', params.size ? '?' + params : location.pathname);
 	}
 
-	function readUrl() {
-		const params = new URLSearchParams(location.search);
-		state.query = params.get('q') ?? '';
-		state.category = params.get('cat') ?? 'all';
-		for (const flag of params.getAll('f')) state.flags.add(flag);
+	const params = new URLSearchParams(location.search);
+	input.value = params.get('q') ?? '';
+	category.value = params.get('cat') ?? 'all';
+	if (!category.value) category.value = 'all';
+	for (const flag of flags) flag.checked = params.getAll('f').includes(flag.value);
 
-		input.value = state.query;
-		for (const button of catButtons) {
-			button.classList.toggle('is-active', button.dataset.cat === state.category);
-		}
-		for (const button of flagButtons) {
-			button.classList.toggle('is-active', state.flags.has(button.dataset.flag!));
-		}
-	}
-
-	input.addEventListener('input', () => {
-		state.query = input.value;
-		apply();
-	});
-
-	for (const button of catButtons) {
+	filters.addEventListener('click', () => toggleFilters(options.hidden));
+	input.addEventListener('input', apply);
+	options.addEventListener('change', apply);
+	for (const button of document.querySelectorAll('[data-reset]')) {
 		button.addEventListener('click', () => {
-			state.category = button.dataset.cat!;
-			for (const other of catButtons) other.classList.toggle('is-active', other === button);
-			apply();
-		});
-	}
-
-	for (const button of flagButtons) {
-		button.addEventListener('click', () => {
-			const flag = button.dataset.flag!;
-			if (state.flags.has(flag)) state.flags.delete(flag);
-			else state.flags.add(flag);
-			button.classList.toggle('is-active', state.flags.has(flag));
-			apply();
-		});
-	}
-
-	for (const button of resetButtons) {
-		button.addEventListener('click', () => {
-			state.query = '';
-			state.category = 'all';
-			state.flags.clear();
 			input.value = '';
-			for (const other of catButtons) other.classList.toggle('is-active', other.dataset.cat === 'all');
-			for (const other of flagButtons) other.classList.remove('is-active');
+			category.value = 'all';
+			for (const flag of flags) flag.checked = false;
+			toggleFilters(false);
 			apply();
 			input.focus();
 		});
@@ -315,194 +231,156 @@ const providerListSchema = itemListSchema(
 		if (event.key === 'Escape' && document.activeElement === input) input.blur();
 	});
 
-	readUrl();
 	apply();
 </script>
 
 <style>
-	.hero {
-		display: grid;
-		grid-template-columns: 1fr 380px;
-		gap: 56px;
-		align-items: start;
-		padding-block: 60px 46px;
-		border-bottom: 1px solid var(--border);
+	.directory {
+		padding-block: 12px;
 	}
 
-	.eyebrow {
-		margin: 0 0 20px;
-		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.09em;
-		text-transform: uppercase;
-		color: var(--star);
+	.controls,
+	.search,
+	.filters,
+	#options,
+	#options label {
+		display: flex;
+		align-items: center;
+		gap: 8px;
 	}
 
-	h1 {
-		margin: 0 0 18px;
-		max-width: 15ch;
-		font-size: clamp(34px, 5vw, 54px);
-		line-height: 1.02;
-		letter-spacing: -0.04em;
-		font-weight: 600;
-		text-wrap: balance;
-	}
-
-	.lede {
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
 		margin: 0;
-		max-width: 54ch;
-		font-size: 16.5px;
-		line-height: 1.55;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.controls,
+	select {
+		height: 42px;
+		padding-left: 14px;
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		background: var(--bg-raised);
+		font-size: 14px;
 		color: var(--fg-muted);
 	}
 
-	.stats {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 26px;
-		margin: 34px 0 0;
-		padding-top: 22px;
-		border-top: 1px solid var(--border);
+	.controls {
+		gap: 0;
 	}
 
-	.stats div {
-		display: flex;
-		align-items: baseline;
-		gap: 7px;
+	.search {
+		flex: 1;
+		height: 100%;
+		min-width: 0;
+		padding-right: 12px;
 	}
 
-	/* Hairline between each pair, without an element per divider */
-	.stats div + div::before {
-		content: '';
-		align-self: center;
-		width: 1px;
-		height: 14px;
-		margin-right: 19px;
-		background: var(--border-strong);
+	.controls:focus-within {
+		border-color: var(--star);
 	}
 
-	.stats dd {
-		margin: 0;
-		font-family: var(--font-mono);
-		font-size: 19px;
-		letter-spacing: -0.02em;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.stats dt {
-		font-size: 12px;
-		color: var(--fg-faint);
-	}
-
-	.console {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 8px;
-		margin-block: 30px 8px;
-		padding: 11px 16px;
-		border: 1px solid var(--border);
-		border-radius: 8px;
-		background: var(--bg-subtle);
-	}
-
-	.prompt {
-		font-family: var(--font-mono);
-		font-size: 12.5px;
-		color: var(--star);
-	}
-
-	.sigil {
-		font-family: var(--font-mono);
-		font-size: 12.5px;
-		color: var(--fg-dim);
-	}
-
-	.console input {
-		width: 120px;
+	.search input {
+		padding: 0;
+		flex: 1;
+		min-width: 0;
 		background: none;
 		border: none;
 		outline: none;
-		font-family: var(--font-mono);
-		font-size: 12.5px;
+		color: var(--fg);
 	}
 
-	.console input::placeholder {
-		color: var(--fg-faint);
+	.search input::placeholder {
+		color: var(--fg-muted);
 	}
 
-	.console input::-webkit-search-cancel-button {
-		appearance: none;
+	kbd {
+		padding: 1px 6px;
+		font-size: 12px;
 	}
 
-	.chips {
-		display: flex;
-		flex-wrap: wrap;
+	.search:focus-within kbd {
+		display: none;
+	}
+
+	button, select, #options label, #options input {
+		cursor: pointer;
+	}
+
+	.filters {
+		height: 100%;
+		background: none;
+		border: none;
+		padding: 0 14px 0 0;
 		gap: 6px;
 	}
 
-	.chips + .chips {
-		margin-left: 6px;
+	.filters::before {
+		content: '';
+		height: 18px;
+		width: 1px;
+		background: var(--border-strong);
+		margin-right: 8px;
 	}
 
-	.chip {
-		background: none;
-		border: 1px solid var(--border-strong);
-		border-radius: 999px;
-		padding: 4px 11px;
-		font-family: var(--font-mono);
-		font-size: 11.5px;
+	.filters:hover,
+	.filters[aria-expanded="true"] {
+		color: var(--star);
+	}
+
+	[data-active] {
+		color: var(--star);
+		font-weight: 600;
+	}
+
+	#options {
+		margin-top: 16px;
+		flex-wrap: wrap;
+		gap: 4px 24px;
+		font-size: 14px;
 		color: var(--fg-muted);
-		cursor: pointer;
-		transition:
-			color 0.12s ease,
-			border-color 0.12s ease,
-			background 0.12s ease;
 	}
 
-	.chip:hover {
-		color: var(--fg);
-		border-color: var(--fg-faint);
+	select {
+		height: 36px;
+		font: inherit;
 	}
 
-	.chip.is-active {
-		background: var(--fg);
-		border-color: var(--fg);
-		color: var(--bg);
+	#options label,
+	.reset {
+		min-height: 36px;
 	}
 
-	.count {
-		margin-left: auto;
-		font-family: var(--font-mono);
-		font-size: 11px;
-		color: var(--fg-dim);
-		font-variant-numeric: tabular-nums;
+	#options input {
+		margin: 0;
+		accent-color: var(--star);
 	}
 
 	.reset {
+		margin-left: auto;
 		background: none;
 		border: none;
-		padding: 0 2px;
-		font-family: var(--font-mono);
-		font-size: 11px;
-		color: var(--fg-faint);
-		cursor: pointer;
+		padding: 0;
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}
 
-	.reset:hover {
+	.reset:hover, #options label:has(:checked) {
 		color: var(--fg);
+	}
+
+	.providers {
+		padding-bottom: 36px;
 	}
 
 	.block {
 		padding-block: 30px 44px;
 		border-top: 1px solid var(--border);
-	}
-
-	.block:first-of-type {
-		border-top: none;
 	}
 
 	.block-head {
@@ -514,17 +392,9 @@ const providerListSchema = itemListSchema(
 	}
 
 	.block-head h2 {
-		margin: 0 0 5px;
-		font-size: 21px;
-		font-weight: 550;
-		letter-spacing: -0.03em;
-	}
-
-	.block-head p {
 		margin: 0;
-		max-width: 64ch;
-		font-size: 13.5px;
-		color: var(--fg-faint);
+		font: 26px/1.2 var(--font-pixel);
+		letter-spacing: normal;
 	}
 
 	.head-aside {
@@ -538,8 +408,7 @@ const providerListSchema = itemListSchema(
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-		font-family: var(--font-mono);
-		font-size: 11.5px;
+		font-size: 13px;
 		color: var(--star);
 		white-space: nowrap;
 	}
@@ -550,12 +419,8 @@ const providerListSchema = itemListSchema(
 
 	.tally {
 		flex: none;
-		font-family: var(--font-pixel);
-		font-size: 12px;
-		color: var(--fg-faint);
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		padding: 3px 11px;
+		font-size: 14px;
+		color: var(--fg-muted);
 	}
 
 	.faq {
@@ -600,76 +465,26 @@ const providerListSchema = itemListSchema(
 		text-underline-offset: 3px;
 	}
 
-	@media (max-width: 900px) {
-		.hero {
-			grid-template-columns: 1fr;
-			gap: 36px;
-		}
-	}
-
-	@media (max-width: 640px) {
-		.hero {
-			padding-block: 40px 32px;
+	@media (max-width: 740px) {
+		.search input {
+			font-size: 16px;
 		}
 
-		.stats {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: 1px;
-			margin-top: 28px;
-			padding-top: 0;
-			border-top: none;
-			background: var(--border);
-			border: 1px solid var(--border);
-			border-radius: 12px;
-			overflow: hidden;
+		.search input::placeholder {
+			font-size: 14px;
 		}
 
-		.stats div {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 3px;
-			padding: 12px 14px;
-			background: var(--bg-raised);
-		}
-
-		.stats div + div::before {
-			content: none;
-		}
-
-		.stats dd {
-			font-size: 18px;
-		}
-
-		.stats dt {
-			font-size: 11px;
-		}
-
-		.console {
-			padding: 10px 12px;
-			gap: 6px;
-		}
-
-		.chips {
-			width: 100%;
-			gap: 5px;
-		}
-
-		.chips + .chips {
-			margin-left: 0;
-		}
-
-		.chip {
-			padding: 3px 8px;
-			font-size: 10.5px;
-		}
-
-		.head-link {
+		kbd, .head-link {
 			display: none;
 		}
 
-		.count {
-			margin-left: 0;
+		#options {
+			gap: 4px 16px;
+		}
+
+		select {
+			width: 100%;
 		}
 	}
+
 </style>
