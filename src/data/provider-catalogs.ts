@@ -436,15 +436,6 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 		{ id: 'spacexai/grok-4.6', name: 'Grok 4.6' },
 		{ id: 'deepseek/deepseek-v3.2-thinking', name: 'DeepSeek V3.2 Thinking' },
 	],
-	"sambanova": [
-		{ id: 'Meta-Llama-3.3-70B-Instruct', name: 'Llama 3.3 70B' },
-		{ id: 'DeepSeek-V3.1', name: 'DeepSeek V3.1' },
-		{ id: 'DeepSeek-V3.2', name: 'DeepSeek V3.2' },
-		{ id: 'MiniMax-M2.7', name: 'MiniMax M2.7' },
-		{ id: 'MiniMax-M3', name: 'MiniMax M3' },
-		{ id: 'Gemma-4-31B', name: 'Gemma 4 31B' },
-		{ id: 'gpt-oss-120b', name: 'GPT-OSS 120B' },
-	],
 	"siliconflow": [
 		{ id: 'Qwen/Qwen3-8B', name: 'Qwen 3 8B' },
 		{ id: 'Qwen/Qwen2.5-7B-Instruct', name: 'Qwen 2.5 7B' },

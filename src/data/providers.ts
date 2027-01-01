@@ -321,20 +321,6 @@ export const PROVIDERS: Record<string, Provider> = {
 			'open.bigmodel.cn wants a Chinese phone number. The international portal at z.ai is email-only.'
 		]
 	},
-	sambanova: {
-		baseUrl: 'https://api.sambanova.ai/v1',
-		apiKeyUrl: 'https://cloud.sambanova.ai/apis',
-		envVar: 'SAMBANOVA_API_KEY',
-		exampleModel: 'DeepSeek-V3.1',
-		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 7,
-		maxContext: '1M',
-		rateLimit: '20 requests/minute, 20 requests/day, 200K tokens/day',
-		modalities: ['text', 'image', 'reasoning'],
-		openaiCompatible: true,
-		docsUrl: 'https://docs.sambanova.ai/'
-	},
 	'ollama-cloud': {
 		baseUrl: 'https://api.ollama.com/v1',
 		apiKeyUrl: 'https://ollama.com/settings/keys',

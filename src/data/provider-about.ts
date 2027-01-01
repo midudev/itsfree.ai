@@ -63,10 +63,6 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'Z.ai is Zhipu’s API, the lab behind GLM. The Flash line is the permanent free tier — glm-4.7-flash and glm-4.5-flash. GLM-5, GLM-5.2 and glm-4.7 bill per token. OpenAI-compatible at open.bigmodel.cn/api/paas/v4.',
 		'open.bigmodel.cn wants a Chinese phone number. The international portal at z.ai is email-only and a different account. Concurrency is per account and model, shown in the console. Flash chat goes to 200K.'
 	],
-	sambanova: [
-		'SambaNova Cloud runs seven models on its own RDU chips: Llama 3.3 70B, DeepSeek V3.1 and V3.2, MiniMax M2.7 and M3, Gemma 4 31B and GPT-OSS 120B. Fast when it answers; the free ceiling is tight — 20 requests a minute, 20 a day, 200K tokens a day.',
-		'Email, no card. MiniMax M3 takes the window to 1M. R1 left the catalogue in April 2026. OpenAI-compatible. Use it when you want those weights on custom silicon, not when you need volume.'
-	],
 	'ollama-cloud': [
 		'Ollama Cloud is the same model names and client you already use locally, pointed at someone else’s GPU. ollama run gpt-oss:120b-cloud after ollama signin, or call api.ollama.com/v1 with a key.',
 		'Nineteen models on the live list, including DeepSeek V4, MiniMax M3, GLM 5.x and Kimi K3. The free slice is monthly starter credits on the starter models, one concurrent request — session and weekly caps are gone. Switching from local is a host change.'

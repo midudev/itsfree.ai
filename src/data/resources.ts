@@ -273,18 +273,6 @@ export const RESOURCES: Resource[] = [
 		openaiCompatible: true
 	},
 	{
-		id: 'sambanova',
-		name: 'SambaNova',
-		url: 'https://cloud.sambanova.ai',
-		description: 'Llama and DeepSeek at high speed on custom hardware.',
-		category: 'api',
-		quota: '20 requests per day',
-		limits: ['1M context', '7 models'],
-		models: ['llama-3-3-70b', 'deepseek-v3', 'gpt-oss-120b'],
-		noCard: true,
-		openaiCompatible: true
-	},
-	{
 		id: 'ollama',
 		name: 'Ollama',
 		url: 'https://ollama.com',
