@@ -27,6 +27,10 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'Requesty is an OpenAI-compatible gateway: one key from app.requesty.ai/api-keys, base URL router.requesty.ai/v1. The free slice is 12 models priced $0 — Nemotron 3 Ultra, Super, Nano and Lightning, Laguna XS and M, Gemma 4 31B, Leanstral 1.5, Muse Glimmer and Ling 3.0 Tiny. Super, Ultra and Lightning go to 1M of context.',
 		'New organisations get 200 requests a day and 20 a minute, shared across every free model, reset daily, no card. Paying organisations jump to 1,000 a day. The rest of the 600+ catalogue is pay-as-you-go plus 5%. EU traffic can use router.eu.requesty.ai/v1.'
 	],
+	wowrouter: [
+		'WowRouter is an OpenAI-compatible router: one key from wowrouter.org/free, base URL api.wowrouter.org/v1. The free slice is 31 models priced $0 — DeepSeek V4.1 Flash, Kimi K3.1 Pro, Mistral Large 4, Nemotron 3 Ultra and Lightning, Step 5 among them, several at 1M of context.',
+		'Email signup, no card, and no balance needed: a zero-balance account can call the $0 ids, while paid ids return 402. The limit is 1,000 requests a minute per key with no daily cap, and the free tier has no end date. The rest of the 948-model catalogue is pay-as-you-go. Free ids carry pricing.is_free in the public /v1/models list.'
+	],
 	'vercel-ai-gateway': [
 		'Vercel AI Gateway is one OpenAI-compatible URL in front of hundreds of models, at the provider’s list price with no markup. Every team gets $5 of credits a month on the Free Tier subset — GPT-OSS 120B, GPT-5.4 Mini, Gemma 4 31B, Gemini 2.5 Flash, Qwen 3.8 Flash Next, GLM 5.3 Flash, Kimi K2.7 Code, MiniMax M3, Nemotron 3 Super, Llama 4 Maverick, Grok 4.6, DeepSeek V3.2 Thinking. Email, no card. Base https://ai-gateway.vercel.sh/v1, key AI_GATEWAY_API_KEY.',
 		'The credit starts on the first request and refreshes monthly. Buy extra credits and the monthly $5 stops — you move to the paid tier. Free-tier requests are rate-limited per model (429 if you burst). Claude Opus/Sonnet 5, Gemini 3.7 and GPT-5.6 are not on that subset. The live filter is vercel.com/ai-gateway/models?freeTier=true.'

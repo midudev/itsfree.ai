@@ -404,7 +404,7 @@ export const MODELS: Model[] = [
 		vendor: 'nvidia',
 		apiId: 'nvidia/nemotron-3-ultra-550b-a55b',
 		description:
-			'NVIDIA’s 550B Ultra, tuned for agents and function calling. Free on NIM, OpenRouter (`:free`) and Requesty.',
+			'NVIDIA’s 550B Ultra, tuned for agents and function calling. Free on NIM, OpenRouter (`:free`), Requesty and WowRouter (`:free`).',
 		context: '1M',
 		openWeights: true,
 		tags: ['open weights', 'agents']

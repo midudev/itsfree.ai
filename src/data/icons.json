@@ -192,6 +192,10 @@
 			"src": "/icons/vllm.png",
 			"tone": "light"
 		},
+		"wowrouter": {
+			"src": "/icons/wowrouter.png",
+			"tone": "dark"
+		},
 		"zai": {
 			"src": "/icons/zai.png",
 			"tone": "dark"
