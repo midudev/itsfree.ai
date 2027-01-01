@@ -11,7 +11,7 @@ export const FAQ: FaqEntry[] = [
 	{
 		question: 'Is there a free AI API that needs no credit card?',
 		answer:
-			'Most providers on this page work without one. Google AI Studio and Groq only want an account, and OpenRouter gives 50 requests a day on its :free models. Kilo’s free models need no account at all. NVIDIA NIM, ModelScope, SiliconFlow and Zhipu ask for a phone number, never a card. Vercel, Cerebras, OVHcloud, Alibaba and Nebius want a payment method first.'
+			'Most providers on this page work without one. Google AI Studio and Groq only want an account, and OpenRouter gives 50 requests a day on its :free models. Kilo’s free models need no account at all. NVIDIA NIM, ModelScope, SiliconFlow and Zhipu ask for a phone number, never a card. Vercel, Cerebras, OVHcloud and Alibaba want a payment method first.'
 	},
 	{
 		question: 'Which free tier has the highest limits?',

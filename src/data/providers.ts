@@ -258,20 +258,6 @@ export const PROVIDERS: Record<string, Provider> = {
 			'Cohere’s own v2 endpoint lives at /v2 — /compatibility/v1 is the OpenAI-shaped one.'
 		]
 	},
-	deepseek: {
-		baseUrl: 'https://api.deepseek.com/v1',
-		apiKeyUrl: 'https://platform.deepseek.com/api_keys',
-		envVar: 'DEEPSEEK_API_KEY',
-		exampleModel: 'deepseek-v4-flash',
-		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 3,
-		maxContext: '1M',
-		rateLimit: 'Dynamic, based on load',
-		modalities: ['text', 'image'],
-		openaiCompatible: true,
-		docsUrl: 'https://api-docs.deepseek.com/'
-	},
 	'cloud-modelscope': {
 		baseUrl: 'https://api-inference.modelscope.cn/v1',
 		apiKeyUrl: 'https://modelscope.cn/my/myaccesstoken',
@@ -384,20 +370,6 @@ export const PROVIDERS: Record<string, Provider> = {
 			'Keys created before 9 December 2026 stopped working on 1 January 2027 after a leak. Create a new one.',
 			'The free set is small open weights. The large models on this host are paid.'
 		]
-	},
-	nebius: {
-		baseUrl: 'https://api.studio.nebius.com/v1',
-		apiKeyUrl: 'https://studio.nebius.com/settings/api-keys',
-		envVar: 'NEBIUS_API_KEY',
-		exampleModel: 'meta-llama/Llama-3.3-70B-Instruct',
-		requirement: 'card',
-		verified: '2026-09-02',
-		freeModels: 1,
-		maxContext: '128K',
-		rateLimit: '$1 trial for 30 days',
-		modalities: ['text'],
-		openaiCompatible: true,
-		gotchas: ['The dollar of trial credit needs a payment method. After 30 days you top up.']
 	},
 
 	vllm: {

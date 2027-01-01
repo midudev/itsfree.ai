@@ -47,10 +47,6 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'Cohere’s Command models are built for RAG: embeddings, rerank and long-document chat on one key. The trial key needs no card and opens every Cohere model, Embed 5, Rerank 5, Parse and Transcribe included, but it is licensed for prototypes, not production.',
 		'1,000 calls a month and 20 a minute per chat model. Command A+ (command-a-plus-05-2026) is the current flagship at 128K; Command A (command-a-03-2025) reaches 256K. The OpenAI-shaped path is /compatibility/v1; Cohere’s own API lives at /v2.'
 	],
-	deepseek: [
-		'DeepSeek serves V4 Flash, V4 Pro and an experimental Flash Vision model from the source. OpenAI-compatible (and Anthropic-compatible), with a granted balance on sign-up rather than a standing daily quota. After that it is pay-as-you-go. Limits flex with load.',
-		'1M of context, thinking or not on the same id — the old chat/reasoner split is gone. No card to start. If you want DeepSeek without going through a router, this is the door. Docs live at api-docs.deepseek.com.'
-	],
 	'cloud-modelscope': [
 		'ModelScope is Alibaba’s public model hub. Its inference API, OpenAI-compatible, now runs on daily credits instead of a flat 2,000 requests: 200 for logging in and 50 more with Alibaba Cloud linked. A call costs 0.5, 1 or 2 credits, so the day is worth about 125 to 500 calls.',
 		'We count 29 models served on those credits, Qwen 3.8 27B, Qwen4 35B, DeepSeek V4.1 Flash and GLM 4.7 Flash among them. Sign-up wants a phone number, and the API wants a linked Alibaba Cloud account with its identity check done, which goes through a verified Alipay account.'
@@ -74,10 +70,6 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 	siliconflow: [
 		'SiliconFlow hosts Chinese open weights, and 15 of them cost nothing: Qwen 3.5 4B, Qwen 3 8B, GLM 4 9B, DeepSeek OCR, the BGE embeddings and a few more. Free chat models get 1,000 requests a minute each, OpenAI-compatible at api.siliconflow.cn/v1, with up to 262K of context.',
 		'The catch is the identity check. Since May 2026 an unverified account cannot use the platform, and online verification only accepts Chinese documents. SiliconFlow says it does not train on your data. From outside China, look elsewhere first.'
-	],
-	nebius: [
-		'Nebius Token Factory (still billed as AI Studio in older consoles) is a European inference studio: dozens of open models, dual “fast” vs “base” prices, and $1 of trial credit for 30 days. Claiming it needs a payment method.',
-		'Not a standing free tier — when the dollar is gone you top up. Llama 3.3 70B is the example id in their current OpenAPI. OpenAI-compatible at api.studio.nebius.com/v1.'
 	],
 	vllm: [
 		'vLLM is the serving engine production actually uses: PagedAttention, continuous batching, an OpenAI-compatible server on localhost:8000/v1. You bring the GPU.',

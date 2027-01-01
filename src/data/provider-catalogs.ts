@@ -213,11 +213,6 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 		{ id: 'tiny-aya-fire', name: 'Tiny Aya Fire' },
 		{ id: 'tiny-aya-water', name: 'Tiny Aya Water' },
 	],
-	"deepseek": [
-		{ id: 'deepseek-v4-flash', name: 'DeepSeek V4 Flash' },
-		{ id: 'deepseek-v4-pro', name: 'DeepSeek V4 Pro' },
-		{ id: 'deepseek-v4-flash-vision-exp', name: 'DeepSeek V4 Flash Vision' },
-	],
 	"google-ai-studio": [
 		{ id: 'gemini-helium', name: 'Gemini Helium' },
 		{ id: 'gemini-4-hydrogen', name: 'Gemini Hydrogen' },
@@ -271,9 +266,6 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 		{ id: 'openrouter/free', name: 'OpenRouter Free Models Router' },
 		{ id: 'reflection/beam-contributor', name: 'Beam 1.0 Contributor' },
 		{ id: 'stealth/glyph-cluster', name: 'Glyph Cluster' },
-	],
-	"nebius": [
-		{ id: 'meta-llama/Llama-3.3-70B-Instruct', name: 'Llama 3.3 70B' },
 	],
 	"nvidia-nim": [
 		{ id: 'fastino/gliner2-pii', name: 'GLiNER2 PII' },

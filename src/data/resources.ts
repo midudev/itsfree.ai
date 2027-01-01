@@ -224,18 +224,6 @@ export const RESOURCES: Resource[] = [
 		openaiCompatible: true
 	},
 	{
-		id: 'deepseek',
-		name: 'DeepSeek',
-		url: 'https://platform.deepseek.com/api_keys',
-		description: 'Serious reasoning at bargain prices, with welcome credits.',
-		category: 'api',
-		quota: 'Credits on sign-up',
-		limits: ['1M context', 'Dynamic limits'],
-		models: ['deepseek-v4-flash'],
-		noCard: true,
-		openaiCompatible: true
-	},
-	{
 		id: 'cloud-modelscope',
 		name: 'ModelScope',
 		url: 'https://modelscope.cn',
@@ -560,18 +548,6 @@ export const RESOURCES: Resource[] = [
 		limits: ['1,000 requests/minute', '262K context', '15 models', 'Chinese ID check'],
 		models: ['qwen-3-8b'],
 		noCard: true,
-		openaiCompatible: true
-	},
-	{
-		id: 'nebius',
-		name: 'Nebius AI Studio',
-		url: 'https://studio.nebius.com/settings/api-keys',
-		description: 'European GPU cloud with a $1 trial credit. Llama 3.3 70B is the current featured id.',
-		category: 'api',
-		quota: '$1 trial for 30 days',
-		limits: ['128K context', 'EU hosted', 'Card required'],
-		models: ['llama-3-3-70b'],
-		noCard: false,
 		openaiCompatible: true
 	},
 	{

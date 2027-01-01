@@ -48,10 +48,6 @@
 			"src": "/icons/continue.png",
 			"tone": "dark"
 		},
-		"deepseek": {
-			"src": "/icons/deepseek.svg",
-			"tone": "dark"
-		},
 		"google-ai-studio": {
 			"src": "/icons/google-ai-studio.png",
 			"tone": "dark"
@@ -110,10 +106,6 @@
 		},
 		"mlx": {
 			"src": "/icons/mlx.svg",
-			"tone": "dark"
-		},
-		"nebius": {
-			"src": "/icons/nebius.svg",
 			"tone": "dark"
 		},
 		"nvidia-nim": {
