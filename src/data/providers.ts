@@ -2,11 +2,9 @@
  * Technical details for every provider that exposes an API, keyed by the
  * resource id in src/data/resources.ts. This is what powers /provider/<id>.
  *
- * Figures come from each provider’s own docs and live /models lists.
- * LAST_VERIFIED is the last full pass.
+ * Figures come from each provider’s own docs and live /models lists. Bump
+ * `verified` only after checking that provider against them.
  */
-
-export const LAST_VERIFIED = '2 Sep 2026'
 
 export type Requirement = 'none' | 'email' | 'phone' | 'card'
 
@@ -28,6 +26,8 @@ export interface Provider {
 	/** Model id used in the code examples */
 	exampleModel: string
 	requirement: Requirement
+	/** Day this entry was last checked against the official source, YYYY-MM-DD */
+	verified: string
 	freeModels?: number
 	maxContext?: string
 	rateLimit?: string
@@ -46,6 +46,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'GEMINI_API_KEY',
 		exampleModel: 'gemini-3.7-flash',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 17,
 		maxContext: '1M',
 		rateLimit: '15 requests/minute, 1,500 requests/day',
@@ -64,6 +65,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'GROQ_API_KEY',
 		exampleModel: 'openai/gpt-oss-120b',
 		requirement: 'email',
+		verified: '2027-01-01',
 		freeModels: 4,
 		maxContext: '131K',
 		rateLimit: '10 requests/minute, 100 requests/day, 200K tokens/day per model',
@@ -82,6 +84,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'NVIDIA_API_KEY',
 		exampleModel: 'deepseek-ai/deepseek-v4-flash-0731',
 		requirement: 'phone',
+		verified: '2026-09-02',
 		freeModels: 82,
 		maxContext: '1M',
 		rateLimit: 'Up to 40 requests/minute',
@@ -100,6 +103,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'OPENROUTER_API_KEY',
 		exampleModel: 'openrouter/free',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 18,
 		maxContext: '1M',
 		rateLimit: '20 requests/minute, 50 requests/day; a $10 top-up raises the day to 1,000',
@@ -117,6 +121,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'AMD_API_KEY',
 		exampleModel: 'DeepSeek-V4-Flash-0731',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 5,
 		maxContext: '1M',
 		rateLimit: '$10 of usage per day (~10M–111M tokens, resets daily)',
@@ -135,6 +140,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'REQUESTY_API_KEY',
 		exampleModel: 'nvidia/nemotron-3-super-120b-a12b',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 12,
 		maxContext: '1M',
 		rateLimit: '20 requests/minute, 200 requests/day',
@@ -153,6 +159,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'VAAYA_API_KEY',
 		exampleModel: 'vaaya/free',
 		requirement: 'email',
+		verified: '2027-01-01',
 		freeModels: 4,
 		maxContext: '1M',
 		rateLimit: '30 requests/minute, 200,000 tokens/day',
@@ -171,6 +178,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'AI_GATEWAY_API_KEY',
 		exampleModel: 'openai/gpt-oss-120b',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 12,
 		maxContext: '1M',
 		rateLimit: 'Per-model caps on the free tier; 429 if you burst',
@@ -189,6 +197,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'CEREBRAS_API_KEY',
 		exampleModel: 'gpt-oss-120b',
 		requirement: 'card',
+		verified: '2026-09-02',
 		freeModels: 2,
 		maxContext: '65K',
 		rateLimit: '5 requests/minute, 30K tokens/minute, 1M tokens/day',
@@ -213,6 +222,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'CLOUDFLARE_API_TOKEN',
 		exampleModel: '@cf/openai/gpt-oss-120b',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 40,
 		maxContext: '262K',
 		rateLimit: '10K neurons per day (shared across models)',
@@ -231,6 +241,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'COHERE_API_KEY',
 		exampleModel: 'command-a-03-2025',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 12,
 		maxContext: '256K',
 		rateLimit: '20 requests/minute, 1,000 requests/month',
@@ -250,6 +261,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'LLM7_API_KEY',
 		exampleModel: 'gpt-oss',
 		requirement: 'none',
+		verified: '2026-09-02',
 		freeModels: 5,
 		maxContext: '1M',
 		rateLimit: '10 requests/minute anonymous, 40 requests/minute with a token',
@@ -266,6 +278,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'DEEPSEEK_API_KEY',
 		exampleModel: 'deepseek-v4-flash',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 3,
 		maxContext: '1M',
 		rateLimit: 'Dynamic, based on load',
@@ -279,6 +292,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'HF_TOKEN',
 		exampleModel: 'zai-org/GLM-5.3-Flash',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 135,
 		maxContext: '131K',
 		rateLimit: '$0.10 of credits per month',
@@ -302,6 +316,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'MODELSCOPE_API_KEY',
 		exampleModel: 'MiniMax/MiniMax-M3',
 		requirement: 'phone',
+		verified: '2026-09-02',
 		freeModels: 50,
 		maxContext: '1M',
 		rateLimit: '2,000 requests/day across all models',
@@ -315,6 +330,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'ZHIPU_API_KEY',
 		exampleModel: 'glm-4.7-flash',
 		requirement: 'phone',
+		verified: '2026-09-02',
 		freeModels: 4,
 		maxContext: '200K',
 		rateLimit: 'Concurrency set per account in the console',
@@ -331,6 +347,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'SAMBANOVA_API_KEY',
 		exampleModel: 'DeepSeek-V3.1',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 7,
 		maxContext: '1M',
 		rateLimit: '20 requests/minute, 20 requests/day, 200K tokens/day',
@@ -344,6 +361,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'OLLAMA_API_KEY',
 		exampleModel: 'gpt-oss:20b',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 19,
 		maxContext: '1M',
 		rateLimit: 'Monthly starter credits, 1 concurrent request',
@@ -362,6 +380,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'OVH_AI_ENDPOINTS_ACCESS_TOKEN',
 		exampleModel: 'Meta-Llama-3_3-70B-Instruct',
 		requirement: 'none',
+		verified: '2026-09-02',
 		freeModels: 7,
 		maxContext: '262K',
 		rateLimit: '2 requests/minute anonymous; 400 requests/minute with a key',
@@ -380,6 +399,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'KILO_API_KEY',
 		exampleModel: 'nvidia/nemotron-3-ultra-550b-a55b:free',
 		requirement: 'none',
+		verified: '2026-09-02',
 		freeModels: 19,
 		maxContext: '1M',
 		rateLimit: '200 requests per hour per IP',
@@ -396,6 +416,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'OPENCODE_API_KEY',
 		exampleModel: 'nemotron-3-ultra-free',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 6,
 		maxContext: '1M',
 		modalities: ['text', 'audio', 'vision', 'reasoning'],
@@ -412,6 +433,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'AION_API_KEY',
 		exampleModel: 'aion-labs/aion-3.0',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 4,
 		maxContext: '131K',
 		rateLimit: '15 requests/minute, 20K tokens/day',
@@ -424,6 +446,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'AGNES_API_KEY',
 		exampleModel: 'agnes-2.5-flash',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 5,
 		maxContext: '256K',
 		rateLimit: '30 requests/minute',
@@ -436,6 +459,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'DASHSCOPE_API_KEY',
 		exampleModel: 'qwen3.7-plus',
 		requirement: 'phone',
+		verified: '2026-09-02',
 		maxContext: '1M',
 		rateLimit: '1M tokens per model for 90 days on the Singapore / International endpoint',
 		modalities: ['text', 'image', 'code'],
@@ -454,6 +478,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'SILICONFLOW_API_KEY',
 		exampleModel: 'Qwen/Qwen3-8B',
 		requirement: 'phone',
+		verified: '2026-09-02',
 		freeModels: 3,
 		maxContext: '131K',
 		rateLimit: 'Per-model caps after identity verification',
@@ -470,6 +495,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'GLHF_API_KEY',
 		exampleModel: 'hf:meta-llama/Meta-Llama-3.1-70B-Instruct',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 2,
 		maxContext: '131K',
 		rateLimit: 'Unlimited on the free models',
@@ -483,6 +509,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'AI21_API_KEY',
 		exampleModel: 'jamba-mini-2',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 2,
 		maxContext: '256K',
 		rateLimit: '$10 of credits for 3 months',
@@ -497,6 +524,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'NSCALE_API_KEY',
 		exampleModel: 'meta-llama/Llama-4-Scout-17B-Instruct',
 		requirement: 'email',
+		verified: '2026-09-02',
 		freeModels: 2,
 		maxContext: '128K',
 		rateLimit: '$5 starter credit, no published RPM',
@@ -510,6 +538,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'NEBIUS_API_KEY',
 		exampleModel: 'meta-llama/Llama-3.3-70B-Instruct',
 		requirement: 'card',
+		verified: '2026-09-02',
 		freeModels: 1,
 		maxContext: '128K',
 		rateLimit: '$1 trial for 30 days',
@@ -524,6 +553,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'VLLM_API_KEY',
 		exampleModel: 'Qwen/Qwen3-8B',
 		requirement: 'none',
+		verified: '2026-09-02',
 		maxContext: 'Set with --max-model-len',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text', 'vision'],
@@ -540,6 +570,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'MLX_API_KEY',
 		exampleModel: 'mlx-community/Qwen3-8B-4bit',
 		requirement: 'none',
+		verified: '2026-09-02',
 		maxContext: 'Whatever your unified memory allows',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text', 'vision'],
@@ -557,6 +588,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'LLAMAFILE_API_KEY',
 		exampleModel: 'LLaMA_CPP',
 		requirement: 'none',
+		verified: '2026-09-02',
 		maxContext: 'Set with -c at launch',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text'],
@@ -572,6 +604,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'OLLAMA_API_KEY',
 		exampleModel: 'llama3.3',
 		requirement: 'none',
+		verified: '2026-09-02',
 		maxContext: 'Whatever your RAM allows',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text', 'image', 'code', 'vision', 'reasoning'],
@@ -586,6 +619,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'LM_STUDIO_API_KEY',
 		exampleModel: 'qwen3-8b',
 		requirement: 'none',
+		verified: '2026-09-02',
 		maxContext: 'Whatever your RAM allows',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text', 'vision'],
@@ -599,6 +633,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'LLAMA_CPP_API_KEY',
 		exampleModel: 'gpt-oss-120b',
 		requirement: 'none',
+		verified: '2026-09-02',
 		maxContext: 'Set with -c at launch',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text'],
@@ -612,6 +647,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'JAN_API_KEY',
 		exampleModel: 'llama3.3-70b',
 		requirement: 'none',
+		verified: '2026-09-02',
 		maxContext: 'Whatever your RAM allows',
 		rateLimit: 'None — it is your machine',
 		modalities: ['text'],
@@ -623,6 +659,19 @@ export const PROVIDERS: Record<string, Provider> = {
 export function providerOf(id: string): Provider | undefined {
 	return PROVIDERS[id]
 }
+
+/** '2026-09-02' → '2 Sep 2026'. Intl shortens September differently in each ICU version. */
+export function formatVerified(date: string): string {
+	const [, day, month, year] = new Date(date).toUTCString().split(/,? /)
+	return `${Number(day)} ${month} ${year}`
+}
+
+/** Oldest check in the catalog: no provider is staler than this */
+export const VERIFIED_SINCE = formatVerified(
+	Object.values(PROVIDERS)
+		.map((provider) => provider.verified)
+		.sort()[0]
+)
 
 export const REQUIREMENT_LABEL: Record<Requirement, string> = {
 	none: 'Nothing — no account',

@@ -1,6 +1,6 @@
 ---
 import { LINK_GROUPS } from '../data/links';
-import { LAST_VERIFIED } from '../data/providers';
+import { VERIFIED_SINCE } from '../data/providers';
 
 interface Props {
 	/** The link mesh only earns its place on pages with room for it */
@@ -39,7 +39,7 @@ const { mesh = false } = Astro.props;
 				An open directory of every way to use an AI model without paying for it. Limits are re-checked
 				against each provider's own docs, and every entry links straight to the source.
 			</p>
-			<p class="verified"><span class="pip"></span>Last verified {LAST_VERIFIED}</p>
+			<p class="verified"><span class="pip"></span>Every provider verified since {VERIFIED_SINCE}</p>
 		</div>
 
 		<div class="columns">

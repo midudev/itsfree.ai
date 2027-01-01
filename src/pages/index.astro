@@ -7,7 +7,7 @@ import ProviderTable from '../components/ProviderTable.astro';
 import RuntimeGrid from '../components/RuntimeGrid.astro';
 import ToolList from '../components/ToolList.astro';
 import { CATEGORIES, RESOURCES, resourcesOf } from '../data/resources';
-import { LAST_VERIFIED, PROVIDERS } from '../data/providers';
+import { PROVIDERS, VERIFIED_SINCE } from '../data/providers';
 import { FAQ } from '../data/faq';
 import { itemListSchema } from '../lib/seo';
 
@@ -71,7 +71,7 @@ const providerListSchema = itemListSchema(
 	<main>
 		<div class="wrap hero">
 			<div class="hero-copy">
-				<p class="eyebrow">Directory · verified {LAST_VERIFIED}</p>
+				<p class="eyebrow">Directory · verified since {VERIFIED_SINCE}</p>
 				<h1>Every free way to run an AI model.</h1>
 				<p class="lede">
 					Rate limits, context windows and base URLs for {providers.length} providers with a real free

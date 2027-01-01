@@ -6,7 +6,7 @@ import ProviderTable from '../components/ProviderTable.astro';
 import RuntimeGrid from '../components/RuntimeGrid.astro';
 import ToolList from '../components/ToolList.astro';
 import { COLLECTIONS, entriesOf, type Collection } from '../data/collections';
-import { LAST_VERIFIED } from '../data/providers';
+import { VERIFIED_SINCE } from '../data/providers';
 import { breadcrumbSchema, itemListSchema } from '../lib/seo';
 
 export function getStaticPaths() {
@@ -59,7 +59,7 @@ const schemas = [
 		</nav>
 
 		<header class="hero">
-			<p class="eyebrow">{entries.length} options · verified {LAST_VERIFIED}</p>
+			<p class="eyebrow">{entries.length} options · verified since {VERIFIED_SINCE}</p>
 			<h1>{collection.heading}</h1>
 			{collection.intro.map((paragraph) => <p class="lede">{paragraph}</p>)}
 		</header>

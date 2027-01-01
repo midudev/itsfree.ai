@@ -5,7 +5,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import Favicon from '../../components/Favicon.astro';
 import CopyButton from '../../components/CopyButton.astro';
-import { PROVIDERS, REQUIREMENT_LABEL, LAST_VERIFIED, type Provider } from '../../data/providers';
+import { PROVIDERS, REQUIREMENT_LABEL, formatVerified, type Provider } from '../../data/providers';
 import { RESOURCES, type Resource } from '../../data/resources';
 import { modelsOf } from '../../data/models';
 import { catalogFor } from '../../data/provider-catalogs';
@@ -40,7 +40,8 @@ const facts = [
 	provider.freeModels ? { label: 'Free models', value: String(provider.freeModels) } : null,
 	provider.maxContext ? { label: 'Max context', value: provider.maxContext } : null,
 	{ label: 'Free tier', value: resource.quota },
-	{ label: 'Requirement', value: REQUIREMENT_LABEL[provider.requirement] }
+	{ label: 'Requirement', value: REQUIREMENT_LABEL[provider.requirement] },
+	{ label: 'Last verified', value: formatVerified(provider.verified) }
 ].filter(Boolean) as { label: string; value: string }[];
 
 const title = `${resource.name} free tier — limits, API key and code`;
