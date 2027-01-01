@@ -74,11 +74,11 @@ export interface Model {
 export const MODELS: Model[] = [
 	{
 		slug: 'gemini-3-flash',
-		name: 'Gemini 3.7 Flash',
+		name: 'Gemini 3.8 Flash',
 		vendor: 'google',
-		apiId: 'gemini-3.7-flash',
+		apiId: 'gemini-3.8-flash',
 		description:
-			'Google’s current Flash workhorse — coding, agents and multimodal input, 1M of context, free to try in AI Studio.',
+			'Google’s Flash workhorse — coding, agents and multimodal input, 1M of context, free to try in AI Studio. Gemini 3.7 Flash calls now land here.',
 		context: '1M',
 		openWeights: false,
 		tags: ['multimodal', 'fast', 'long context']
@@ -89,7 +89,7 @@ export const MODELS: Model[] = [
 		vendor: 'google',
 		apiId: 'gemini-3.5-flash-lite',
 		description:
-			'The cheapest current Gemini. Built for classification, extraction and anything you run thousands of times a day.',
+			'The small, cheap Gemini. Built for classification, extraction and anything you run thousands of times a day.',
 		context: '1M',
 		openWeights: false,
 		tags: ['cheap', 'high volume']
@@ -361,7 +361,7 @@ export const MODELS: Model[] = [
 		vendor: 'cohere',
 		apiId: 'command-a-03-2025',
 		description:
-			'Cohere’s enterprise model, built around RAG and citations. The trial key never expires.',
+			'Cohere’s enterprise model, built around RAG and citations. Free on the trial key, 1,000 calls a month.',
 		context: '256K',
 		openWeights: false,
 		tags: ['rag', 'long context']

@@ -42,20 +42,22 @@ export interface Provider {
 export const PROVIDERS: Record<string, Provider> = {
 	'google-ai-studio': {
 		baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
-		apiKeyUrl: 'https://aistudio.google.com/app/apikey',
+		apiKeyUrl: 'https://aistudio.google.com/apikey',
 		envVar: 'GEMINI_API_KEY',
-		exampleModel: 'gemini-3.7-flash',
+		exampleModel: 'gemini-helium',
 		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 17,
+		verified: '2027-01-01',
+		freeModels: 30,
 		maxContext: '1M',
-		rateLimit: '15 requests/minute, 1,500 requests/day',
-		modalities: ['text', 'image', 'audio', 'video', 'pdf', 'vision', 'reasoning'],
+		rateLimit: 'Set per model and project; AI Studio shows yours',
+		modalities: ['text', 'audio', 'video', 'pdf', 'vision', 'reasoning'],
 		openaiCompatible: true,
 		docsUrl: 'https://ai.google.dev/gemini-api/docs',
 		sdk: { id: 'google-genai', name: 'Google GenAI SDK', npm: '@google/genai', pip: 'google-genai' },
 		gotchas: [
-			'Free-tier prompts and responses may be used to improve Google’s models. Do not send anything confidential.',
+			'Free-tier prompts may be used to improve Google’s models and read by human reviewers. Do not send anything confidential. In the EEA, Switzerland and the UK the paid-service data terms apply instead.',
+			'Image generation has no free tier. Gemini 3.7 Flash, 3.5 Flash and 2.5 Flash are retired ids that now route to newer models.',
+			'Some free projects must pass a phone QR check before they can call the API.',
 			'The OpenAI-compatible path ends in /openai — the native SDK uses a different base URL entirely.'
 		]
 	},
@@ -222,37 +224,39 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'CLOUDFLARE_API_TOKEN',
 		exampleModel: '@cf/openai/gpt-oss-120b',
 		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 40,
+		verified: '2027-01-01',
+		freeModels: 49,
 		maxContext: '262K',
-		rateLimit: '10K neurons per day (shared across models)',
-		modalities: ['text', 'image', 'video', 'code', 'reasoning'],
+		rateLimit: '10K neurons per day (shared across models), 300 requests/minute on text generation',
+		modalities: ['text', 'image', 'audio', 'video', 'vision', 'code', 'reasoning'],
 		openaiCompatible: true,
 		docsUrl: 'https://developers.cloudflare.com/workers-ai/',
 		gotchas: [
 			'Swap {account_id} in the base URL for your own account id.',
 			'Inside a Worker, use the AI binding instead — it skips the network hop and the token.',
-			'Kimi K2.6, GLM 5.2/5.3 and DeepSeek V4 are Workers Paid only. The longest free window is 262K on Qwen 3.8 27B.'
+			'GLM 5.3, DeepSeek V4.1 Flash and Inkling 2 Small are Workers Paid only. The longest free window is 262K on Qwen 3.8 27B.',
+			'Cloudflare does not train on what you send. Retired ids answer 410, and two batches left in May and November 2026.'
 		]
 	},
 	cohere: {
 		baseUrl: 'https://api.cohere.com/compatibility/v1',
 		apiKeyUrl: 'https://dashboard.cohere.com/api-keys',
 		envVar: 'COHERE_API_KEY',
-		exampleModel: 'command-a-03-2025',
+		exampleModel: 'command-a-plus-05-2026',
 		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 12,
+		verified: '2027-01-01',
+		freeModels: 35,
 		maxContext: '256K',
-		rateLimit: '20 requests/minute, 1,000 requests/month',
-		modalities: ['text', 'image'],
+		rateLimit: '20 requests/minute per chat model, 1,000 calls/month',
+		modalities: ['text', 'image', 'audio', 'embedding', 'rerank'],
 		openaiCompatible: true,
 		docsUrl: 'https://docs.cohere.com/',
 		sdk: { id: 'cohere', name: 'Cohere SDK', npm: 'cohere-ai', pip: 'cohere' },
 		gotchas: [
-			'The free key is a trial key: fine for prototypes, not licensed for production.',
-			'Cohere’s own v2 endpoint lives at /v2 — /compatibility/v1 is the OpenAI-shaped one.',
-			'The Command A id is command-a-03-2025 (256K). command-a-218b is not an API id.'
+			'The free key is a trial key: fine for prototypes, not allowed for production or commercial use.',
+			'Rerank runs at 10 requests a minute, not 20.',
+			'Prompts can be used for training unless you opt out in the dashboard.',
+			'Cohere’s own v2 endpoint lives at /v2 — /compatibility/v1 is the OpenAI-shaped one.'
 		]
 	},
 	llm7: {

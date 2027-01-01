@@ -4,8 +4,8 @@
  */
 export const PROVIDER_ABOUT: Record<string, string[]> = {
 	'google-ai-studio': [
-		'Google AI Studio is the console for the Gemini API. A free key is an email away, no card, and it is one of the few endpoints here that treats images, audio, video and PDFs as first-class input. The current Flash is Gemini 3.7 — still a million tokens of context on that tier.',
-		'The published ceiling is 15 requests a minute and 1,500 a day, reset at midnight Pacific. Point the OpenAI SDK at generativelanguage.googleapis.com/v1beta/openai and keep the rest of your code. The trade: free-tier prompts and responses may be used to improve Google’s models, so nothing confidential belongs here.'
+		'Google AI Studio is the console for the Gemini API. A free key is an email away, no card, and it is one of the few endpoints here that treats images, audio, video and PDFs as first-class input. The newest free model is Gemini Helium, released on 18 December 2026 with a million tokens of context.',
+		'Google no longer publishes one general ceiling: limits depend on the model and the project, and AI Studio shows yours once you log in. Point the OpenAI SDK at generativelanguage.googleapis.com/v1beta/openai and keep the rest of your code. The trade: free-tier prompts may be used to improve Google’s models and read by reviewers, so nothing confidential belongs here.'
 	],
 	groq: [
 		'Groq runs open models on its own LPU chips, which is why tokens come back faster than almost anyone else gives away. An email gets you the key. No card. The free chat list is GPT-OSS 120B, 20B and Safeguard plus Qwen 3.8 27B — Compound, Qwen 3.6, Llama, Kimi and DeepSeek left.',
@@ -41,11 +41,11 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 	],
 	'cloudflare-workers-ai': [
 		'Workers AI runs inference at Cloudflare’s edge, so a Worker can call a model without a round trip to a regional GPU farm. The free unit is 10,000 neurons a day, shared across the catalogue. Llama 3.3 70B, GPT-OSS 120B and Qwen 3.8 stay on that tier.',
-		'The longest free window is 262K, on Qwen 3.8 27B — there is no 10M model here. Kimi K2.6, GLM 5.x and DeepSeek V4 are Workers Paid only. The REST URL needs your {account_id}; inside a Worker, use the AI binding instead.'
+		'The longest free window is 262K, on Qwen 3.8 27B. GLM 5.3, DeepSeek V4.1 Flash and Inkling 2 Small are Workers Paid only. The REST URL needs your {account_id}; inside a Worker, use the AI binding instead.'
 	],
 	cohere: [
-		'Cohere’s Command models are built for RAG: embeddings, rerank and long-document chat on one key. The trial key does not expire and needs no card, but it is licensed for prototypes, not production.',
-		'1,000 requests a month, 20 a minute, and Command A (command-a-03-2025) reaches 256K of context. Command A+ is command-a-plus-05-2026. The OpenAI-shaped path is /compatibility/v1; Cohere’s own API lives at /v2.'
+		'Cohere’s Command models are built for RAG: embeddings, rerank and long-document chat on one key. The trial key needs no card and opens every Cohere model, Embed 5, Rerank 5, Parse and Transcribe included, but it is licensed for prototypes, not production.',
+		'1,000 calls a month and 20 a minute per chat model. Command A+ (command-a-plus-05-2026) is the current flagship at 128K; Command A (command-a-03-2025) reaches 256K. The OpenAI-shaped path is /compatibility/v1; Cohere’s own API lives at /v2.'
 	],
 	llm7: [
 		'LLM7.io is an independent gateway: grab https://api.llm7.io/v1 and you can call it with the placeholder key “unused” — no account, no email. That is the point.',
