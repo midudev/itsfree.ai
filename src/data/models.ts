@@ -326,23 +326,12 @@ export const MODELS: Model[] = [
 		slug: 'mistral-small',
 		name: 'Mistral Small',
 		vendor: 'mistral',
-		apiId: 'mistral-small-latest',
+		apiId: '@cf/mistralai/mistral-small-3.1-24b-instruct',
 		description:
-			'Mistral’s current small line. Free mode on La Plateforme uses this id; Labs models (labs- prefix) are also free of charge.',
+			'Mistral’s open 24B. Mistral’s own API no longer has a free mode; Cloudflare Workers AI serves Small 3.1 inside its daily free neurons.',
 		context: '128K',
-		openWeights: false,
-		tags: ['fast', 'eu hosted']
-	},
-	{
-		slug: 'mistral-medium',
-		name: 'Mistral Medium 3.5',
-		vendor: 'mistral',
-		apiId: 'mistral-medium-3-5',
-		description:
-			'Mistral’s balanced model: European hosting and 256K of context. Paid on La Plateforme; not the free-tier chip.',
-		context: '256K',
-		openWeights: false,
-		tags: ['long context', 'eu hosted']
+		openWeights: true,
+		tags: ['open weights', 'fast']
 	},
 	{
 		slug: 'gemma-4-31b',

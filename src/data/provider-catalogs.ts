@@ -361,20 +361,6 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 		{ id: 'codestral-latest', name: 'Codestral' },
 		{ id: 'mistral-Nemo-Instruct-2407', name: 'Mistral Nemo' },
 	],
-	"mistral": [
-		{ id: 'mistral-small-latest', name: 'Mistral Small' },
-		{ id: 'mistral-small-2506', name: 'Mistral Small 2506' },
-		{ id: 'open-mistral-nemo', name: 'Mistral Nemo' },
-		{ id: 'codestral-latest', name: 'Codestral' },
-		{ id: 'pixtral-12b-2409', name: 'Pixtral 12B' },
-		{ id: 'labs-mistral-small', name: 'Labs Mistral Small' },
-		{ id: 'mistral-embed', name: 'Mistral Embed' },
-		{ id: 'mistral-moderation-latest', name: 'Mistral Moderation' },
-		{ id: 'ocr-latest', name: 'Mistral OCR' },
-		{ id: 'mistral-small-3.1-24b-instruct', name: 'Mistral Small 3.1' },
-		{ id: 'devstral-small-latest', name: 'Devstral Small' },
-		{ id: 'magistral-small-latest', name: 'Magistral Small' },
-	],
 	"nebius": [
 		{ id: 'meta-llama/Llama-3.3-70B-Instruct', name: 'Llama 3.3 70B' },
 	],
@@ -698,7 +684,7 @@ const ALIASES: Array<[RegExp, string]> = [
 	[/glm-5/, 'glm-5'],
 	[/command-a/, 'command-a'],
 	[/jamba/, 'jamba'],
-	[/mistral-small|mistral-medium/, 'mistral-medium'],
+	[/mistral-small/, 'mistral-small'],
 	[/qwen2?\.?5-coder|qwen-coder|qwen3-coder/, 'qwen-coder'],
 ]
 

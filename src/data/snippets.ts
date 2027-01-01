@@ -142,39 +142,6 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)`
 		}
 	],
-	mistral: (provider) => [
-		{
-			label: 'TypeScript · SDK',
-			lang: 'ts',
-			install: 'npm install @mistralai/mistralai',
-			code: `import { Mistral } from '@mistralai/mistralai'
-
-const client = new Mistral({ apiKey: process.env.${provider.envVar} })
-
-const response = await client.chat.complete({
-  model: '${provider.exampleModel}',
-  messages: [{ role: 'user', content: 'Explain closures in one paragraph.' }]
-})
-
-console.log(response.choices[0].message.content)`
-		},
-		{
-			label: 'Python · SDK',
-			lang: 'python',
-			install: 'pip install mistralai',
-			code: `import os
-from mistralai import Mistral
-
-client = Mistral(api_key=os.environ["${provider.envVar}"])
-
-response = client.chat.complete(
-    model="${provider.exampleModel}",
-    messages=[{"role": "user", "content": "Explain closures in one paragraph."}],
-)
-
-print(response.choices[0].message.content)`
-		}
-	],
 	cohere: (provider) => [
 		{
 			label: 'TypeScript · SDK',

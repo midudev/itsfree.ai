@@ -195,19 +195,7 @@ export const RESOURCES: Resource[] = [
 		category: 'api',
 		quota: '10,000 neurons per day',
 		limits: ['262K context', '40 models'],
-		models: ['llama-3-3-70b', 'gpt-oss-120b', 'qwen-3-8-27b', 'qwen-3-30b-a3b'],
-		noCard: true,
-		openaiCompatible: true
-	},
-	{
-		id: 'mistral',
-		name: 'Mistral AI',
-		url: 'https://console.mistral.ai/api-keys',
-		description: 'The French platform: open models and a free tier to experiment with.',
-		category: 'api',
-		quota: 'Free mode and Labs',
-		limits: ['256K context', 'Labs models are free'],
-		models: ['mistral-small'],
+		models: ['llama-3-3-70b', 'gpt-oss-120b', 'qwen-3-8-27b', 'qwen-3-30b-a3b', 'mistral-small'],
 		noCard: true,
 		openaiCompatible: true
 	},

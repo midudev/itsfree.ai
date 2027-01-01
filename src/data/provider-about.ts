@@ -39,10 +39,6 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'Workers AI runs inference at Cloudflare’s edge, so a Worker can call a model without a round trip to a regional GPU farm. The free unit is 10,000 neurons a day, shared across the catalogue. Llama 3.3 70B, GPT-OSS 120B and Qwen 3.8 stay on that tier.',
 		'The longest free window is 262K, on Qwen 3.8 27B — there is no 10M model here. Kimi K2.6, GLM 5.x and DeepSeek V4 are Workers Paid only. The REST URL needs your {account_id}; inside a Worker, use the AI binding instead.'
 	],
-	mistral: [
-		'Mistral is the French lab behind the current Small and Medium line. Mixtral 8x7B retired from the API on 30 Mar 2025. The console still gives you a key on an email; Free mode and Labs are the no-card slice.',
-		'Context goes to 256K. Labs ids (labs- prefix) are free of charge; mistral-medium-3-5 is paid. Limits live per org in the console, not as a published “one request a second”. Use Small or a Labs model to try, not to ship.'
-	],
 	cohere: [
 		'Cohere’s Command models are built for RAG: embeddings, rerank and long-document chat on one key. The trial key does not expire and needs no card, but it is licensed for prototypes, not production.',
 		'1,000 requests a month, 20 a minute, and Command A (command-a-03-2025) reaches 256K of context. Command A+ is command-a-plus-05-2026. The OpenAI-shaped path is /compatibility/v1; Cohere’s own API lives at /v2.'

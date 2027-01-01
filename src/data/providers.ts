@@ -207,24 +207,6 @@ export const PROVIDERS: Record<string, Provider> = {
 			'Kimi K2.6, GLM 5.2/5.3 and DeepSeek V4 are Workers Paid only. The longest free window is 262K on Qwen 3.8 27B.'
 		]
 	},
-	mistral: {
-		baseUrl: 'https://api.mistral.ai/v1',
-		apiKeyUrl: 'https://console.mistral.ai/api-keys',
-		envVar: 'MISTRAL_API_KEY',
-		exampleModel: 'mistral-small-latest',
-		requirement: 'email',
-		freeModels: 12,
-		maxContext: '256K',
-		rateLimit: 'Per-org caps in the console; Labs models are free of charge',
-		modalities: ['text', 'image', 'code'],
-		openaiCompatible: true,
-		docsUrl: 'https://docs.mistral.ai/',
-		sdk: { id: 'mistral', name: 'Mistral SDK', npm: '@mistralai/mistralai', pip: 'mistralai' },
-		gotchas: [
-			'open-mixtral-8x7b retired on 30 Mar 2025. Use mistral-small-latest or a labs- id.',
-			'mistral-medium-3-5 is a paid model (256K). Free mode and Labs are the no-card slice.'
-		]
-	},
 	cohere: {
 		baseUrl: 'https://api.cohere.com/compatibility/v1',
 		apiKeyUrl: 'https://dashboard.cohere.com/api-keys',
