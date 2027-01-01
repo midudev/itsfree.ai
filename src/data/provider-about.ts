@@ -63,10 +63,6 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'Z.ai is Zhipu’s API, the lab behind GLM. The Flash line is the permanent free tier — glm-4.7-flash and glm-4.5-flash. GLM-5, GLM-5.2 and glm-4.7 bill per token. OpenAI-compatible at open.bigmodel.cn/api/paas/v4.',
 		'open.bigmodel.cn wants a Chinese phone number. The international portal at z.ai is email-only and a different account. Concurrency is per account and model, shown in the console. Flash chat goes to 200K.'
 	],
-	'ollama-cloud': [
-		'Ollama Cloud is the same model names and client you already use locally, pointed at someone else’s GPU. ollama run gpt-oss:120b-cloud after ollama signin, or call api.ollama.com/v1 with a key.',
-		'Nineteen models on the live list, including DeepSeek V4, MiniMax M3, GLM 5.x and Kimi K3. The free slice is monthly starter credits on the starter models, one concurrent request — session and weekly caps are gone. Switching from local is a host change.'
-	],
 	ovhcloud: [
 		'OVHcloud AI Endpoints is European serverless inference, hosted in France. The public catalog at ovhcloud.com/en/public-cloud/ai-endpoints/catalog/ lists 19 live models. Seven of them are priced at €0: NVIDIA Riva TTS (EN/DE/ES/IT), Qwen3Guard-Gen 0.6B and 8B, and Stable Diffusion XL.',
 		'Llama 3.3 70B, GPT-OSS 20B/120B and Qwen 3.5/3.6 are pay-as-you-go with a key, but you can call any of them with no account at 2 requests a minute. A registered Public Cloud project jumps to 400 a minute and starts billing. OpenAI-compatible at oai.endpoints.kepler.ai.cloud.ovh.net/v1. They say prompts are not used to train.'

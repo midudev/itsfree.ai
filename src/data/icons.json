@@ -132,10 +132,6 @@
 			"src": "/icons/ollama.png",
 			"tone": "light"
 		},
-		"ollama-cloud": {
-			"src": "/icons/ollama-cloud.png",
-			"tone": "light"
-		},
 		"opencode": {
 			"src": "/icons/opencode.svg",
 			"tone": "dark"

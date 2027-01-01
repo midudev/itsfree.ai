@@ -321,25 +321,6 @@ export const PROVIDERS: Record<string, Provider> = {
 			'open.bigmodel.cn wants a Chinese phone number. The international portal at z.ai is email-only.'
 		]
 	},
-	'ollama-cloud': {
-		baseUrl: 'https://api.ollama.com/v1',
-		apiKeyUrl: 'https://ollama.com/settings/keys',
-		envVar: 'OLLAMA_API_KEY',
-		exampleModel: 'gpt-oss:20b',
-		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 19,
-		maxContext: '1M',
-		rateLimit: 'Monthly starter credits, 1 concurrent request',
-		modalities: ['text', 'image', 'video', 'code', 'vision', 'reasoning'],
-		openaiCompatible: true,
-		docsUrl: 'https://docs.ollama.com/cloud',
-		sdk: { id: 'ollama', name: 'Ollama SDK', npm: 'ollama', pip: 'ollama' },
-		gotchas: [
-			'Same model names as local Ollama, so you can switch by changing the host alone.',
-			'Session and weekly caps are gone; the free slice is monthly starter credits on the starter models.'
-		]
-	},
 	ovhcloud: {
 		baseUrl: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1',
 		apiKeyUrl: 'https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/',

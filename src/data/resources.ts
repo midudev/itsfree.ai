@@ -542,18 +542,6 @@ export const RESOURCES: Resource[] = [
 		noSignup: true
 	},
 	{
-		id: 'ollama-cloud',
-		name: 'Ollama Cloud',
-		url: 'https://ollama.com/settings/keys',
-		description: 'The same models and commands as local Ollama, but running on someone else’s GPU.',
-		category: 'api',
-		quota: 'Monthly starter credits',
-		limits: ['1M context', '19 models', 'Same API as local'],
-		models: ['gpt-oss-120b', 'qwen-3-5-397b', 'deepseek-v4-flash'],
-		noCard: true,
-		openaiCompatible: true
-	},
-	{
 		id: 'ovhcloud',
 		name: 'OVHcloud AI Endpoints',
 		url: 'https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/',
