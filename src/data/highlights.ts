@@ -21,8 +21,8 @@ export const HIGHLIGHTS: Highlight[] = [
 		name: 'Groq',
 		host: 'api.groq.com',
 		why: 'The fastest tokens per second anyone gives away — GPT-OSS and Qwen 3.8 on LPU chips, no card.',
-		stat: '1,000',
-		statLabel: 'requests / day',
+		stat: '200K',
+		statLabel: 'tokens / day',
 		context: '131K',
 		cta: 'Set it up',
 		href: '/provider/groq/'

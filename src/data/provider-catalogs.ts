@@ -194,9 +194,6 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 		{ id: 'openai/gpt-oss-20b', name: 'GPT-OSS 20B' },
 		{ id: 'openai/gpt-oss-safeguard-20b', name: 'GPT-OSS Safeguard 20B' },
 		{ id: 'qwen/qwen3.8-27b', name: 'Qwen 3.8 27B' },
-		{ id: 'qwen/qwen3.6-27b', name: 'Qwen 3.6 27B' },
-		{ id: 'groq/compound', name: 'Groq Compound' },
-		{ id: 'groq/compound-mini', name: 'Groq Compound Mini' },
 	],
 	"huggingface": [
 		{ id: 'zai-org/GLM-5.3-Flash', name: 'GLM-5.3-Flash' },
@@ -689,8 +686,6 @@ const ALIASES: Array<[RegExp, string]> = [
 	[/gpt-oss-20b|gpt-oss:20b/, 'gpt-oss-20b'],
 	[/gpt-oss-safeguard-20b/, 'gpt-oss-safeguard'],
 	[/gemma-?4[:.-]31b/, 'gemma-4-31b'],
-	[/groq\/compound-mini/, 'groq-compound-mini'],
-	[/groq\/compound$/, 'groq-compound'],
 	[/llama-3[._-]3-70b|llama3\.3/, 'llama-3-3-70b'],
 	[/deepseek-v4/, 'deepseek-v4'],
 	[/deepseek-v3/, 'deepseek-v3'],

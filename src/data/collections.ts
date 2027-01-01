@@ -29,7 +29,7 @@ export const COLLECTIONS: Collection[] = [
 		heading: 'Free AI APIs that never ask for a card',
 		intro: [
 			'None of the providers below take payment details to get started. Most want an email address; a couple want nothing at all. NVIDIA NIM, ModelScope, SiliconFlow, Zhipu and Alibaba Model Studio ask for a phone number instead — still no card.',
-			'They are sorted by how much they actually give you. If you only try one, start with Groq for speed (1,000 requests a day) or Google AI Studio for room (1,500 a day and 1M of context).'
+			'They are sorted by how much they actually give you. If you only try one, start with Groq for speed (100 requests a day per model) or Google AI Studio for room (1,500 a day and 1M of context).'
 		],
 		layout: 'table',
 		filter: (resource) => isProvider(resource) && resource.noCard,

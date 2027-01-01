@@ -11,7 +11,7 @@ export const FAQ: FaqEntry[] = [
 	{
 		question: 'Is there a free AI API that needs no credit card?',
 		answer:
-			'Most providers on this page work without one. Google AI Studio gives 1,500 Gemini requests a day on an email. Groq is the fastest on 1,000 a day. LLM7.io and Kilo’s :free models need no account at all. NVIDIA NIM, ModelScope, SiliconFlow, Zhipu and Alibaba ask for a phone number, never a card. Cerebras and Nebius want a payment method for their starter credit.'
+			'Most providers on this page work without one. Google AI Studio gives 1,500 Gemini requests a day on an email. Groq is the fastest, on 100 a day per model. LLM7.io and Kilo’s :free models need no account at all. NVIDIA NIM, ModelScope, SiliconFlow, Zhipu and Alibaba ask for a phone number, never a card. Cerebras and Nebius want a payment method for their starter credit.'
 	},
 	{
 		question: 'Which free tier has the highest limits?',

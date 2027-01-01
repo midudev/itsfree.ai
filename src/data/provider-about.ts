@@ -8,8 +8,8 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'The published ceiling is 15 requests a minute and 1,500 a day, reset at midnight Pacific. Point the OpenAI SDK at generativelanguage.googleapis.com/v1beta/openai and keep the rest of your code. The trade: free-tier prompts and responses may be used to improve Google’s models, so nothing confidential belongs here.'
 	],
 	groq: [
-		'Groq runs open models on its own LPU chips, which is why tokens come back faster than almost anyone else gives away. An email gets you the key. No card. The free chat list is GPT-OSS, Qwen 3.6/3.8 and Compound — Llama, Kimi and DeepSeek left.',
-		'Limits are per model: 30 requests a minute and 1,000 a day on the chat ids, 250 a day on Compound. The old 14,400 figure is only for the prompt-guard classifiers. OpenAI-compatible at api.groq.com/openai/v1; they also ship a native SDK if you want it.'
+		'Groq runs open models on its own LPU chips, which is why tokens come back faster than almost anyone else gives away. An email gets you the key. No card. The free chat list is GPT-OSS 120B, 20B and Safeguard plus Qwen 3.8 27B — Compound, Qwen 3.6, Llama, Kimi and DeepSeek left.',
+		'Limits are per model: 10 requests a minute, 100 a day and 200K tokens a day; Safeguard drops to 3 a minute. Whisper and Orpheus speech sit on the same 10 and 100. OpenAI-compatible at api.groq.com/openai/v1; they also ship a native SDK if you want it.'
 	],
 	'nvidia-nim': [
 		'NVIDIA NIM on build.nvidia.com is the evaluation endpoint for NIM microservices: one OpenAI-shaped API in front of the widest free catalogue here. The live /v1/models list is 82 ids — DeepSeek V4 Flash, Nemotron 3 Ultra, Laguna XS, Kimi K3, MiniMax M3.',

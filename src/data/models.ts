@@ -122,7 +122,7 @@ export const MODELS: Model[] = [
 		vendor: 'openai',
 		apiId: 'openai/gpt-oss-20b',
 		description:
-			'The smaller open-weights GPT-OSS. Faster than 120B on Groq, same 131K window and 1,000 requests a day.',
+			'The smaller open-weights GPT-OSS. Faster than 120B on Groq, same 131K window and 100 requests a day.',
 		context: '131K',
 		openWeights: true,
 		tags: ['open weights', 'fast', 'reasoning']
@@ -133,7 +133,7 @@ export const MODELS: Model[] = [
 		vendor: 'openai',
 		apiId: 'openai/gpt-oss-safeguard-20b',
 		description:
-			'The safety classifier in the GPT-OSS line. Groq serves it on the same free chat quota as the other 20B.',
+			'The safety classifier in the GPT-OSS line. Groq serves it free at 3 requests a minute and 100 a day.',
 		context: '131K',
 		openWeights: true,
 		tags: ['open weights', 'safety']
@@ -232,11 +232,11 @@ export const MODELS: Model[] = [
 		slug: 'qwen-3-6-27b',
 		name: 'Qwen 3.6 27B',
 		vendor: 'alibaba',
-		apiId: 'qwen/qwen3.6-27b',
+		apiId: 'Qwen/Qwen3.6-27B',
 		family: 'qwen3',
 		description:
-			'The previous 27B Qwen still on Groq’s free list. Same 131K window and 30 requests a minute as 3.8.',
-		context: '131K',
+			'The previous 27B Qwen. Groq shut it down in September 2026; Hugging Face still routes it on the monthly credits, at 262K.',
+		context: '262K',
 		openWeights: true,
 		tags: ['open weights', 'multimodal', 'reasoning']
 	},
@@ -431,28 +431,6 @@ export const MODELS: Model[] = [
 		context: '256K',
 		openWeights: false,
 		tags: ['coding']
-	},
-	{
-		slug: 'groq-compound',
-		name: 'Groq Compound',
-		vendor: 'groq',
-		apiId: 'groq/compound',
-		description:
-			'Not one model but a system: Groq routes your request across models and built-in tools like web search.',
-		context: '131K',
-		openWeights: false,
-		tags: ['agents', 'tools', 'fast']
-	},
-	{
-		slug: 'groq-compound-mini',
-		name: 'Groq Compound Mini',
-		vendor: 'groq',
-		apiId: 'groq/compound-mini',
-		description:
-			'The lighter Compound system on Groq. Same tool-routing idea, smaller default stack.',
-		context: '131K',
-		openWeights: false,
-		tags: ['agents', 'tools', 'fast']
 	}
 ]
 

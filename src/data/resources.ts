@@ -100,16 +100,13 @@ export const RESOURCES: Resource[] = [
 		url: 'https://console.groq.com/keys',
 		description: 'The fastest inference on the market. No credit card.',
 		category: 'api',
-		quota: '1,000 requests per day',
-		limits: ['30 requests/minute', '131K context', '7 models'],
+		quota: '100 requests per day per model',
+		limits: ['10 requests/minute', '200K tokens/day', '131K context', '4 models'],
 		models: [
 			'gpt-oss-120b',
 			'qwen-3-8-27b',
 			'gpt-oss-20b',
-			'gpt-oss-safeguard',
-			'qwen-3-6-27b',
-			'groq-compound',
-			'groq-compound-mini'
+			'gpt-oss-safeguard'
 		],
 		noCard: true,
 		openaiCompatible: true,
@@ -259,7 +256,7 @@ export const RESOURCES: Resource[] = [
 		category: 'api',
 		quota: '$0.10 of credits per month',
 		limits: ['131K context', '135 models on the router'],
-		models: ['llama-3-3-70b', 'qwen-coder', 'qwen-3-8-27b', 'glm-5'],
+		models: ['llama-3-3-70b', 'qwen-coder', 'qwen-3-8-27b', 'qwen-3-6-27b', 'glm-5'],
 		noCard: true,
 		openaiCompatible: true
 	},

@@ -64,16 +64,16 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'GROQ_API_KEY',
 		exampleModel: 'openai/gpt-oss-120b',
 		requirement: 'email',
-		freeModels: 7,
+		freeModels: 4,
 		maxContext: '131K',
-		rateLimit: '30 requests/minute, 1,000 requests/day',
+		rateLimit: '10 requests/minute, 100 requests/day, 200K tokens/day per model',
 		modalities: ['text', 'image', 'reasoning'],
 		openaiCompatible: true,
 		docsUrl: 'https://console.groq.com/docs',
 		sdk: { id: 'groq', name: 'Groq SDK', npm: 'groq-sdk', pip: 'groq' },
 		gotchas: [
-			'Rate limits are per model: chat models sit at 1,000 requests/day; Compound is 250. The 14,400 figure is only for the prompt-guard classifiers.',
-			'Llama 3.3, Kimi K2 and DeepSeek are gone from the free list — they are Enterprise-only or retired.'
+			'Rate limits are per model and shared by the whole organisation. GPT-OSS Safeguard is tighter: 3 requests/minute and 2K tokens/minute, against 10 and 8K on the other three.',
+			'Compound, Compound Mini and Qwen 3.6 were shut down in September 2026. Llama 3.3, Kimi K2 and DeepSeek are Enterprise-only or retired.'
 		]
 	},
 	'nvidia-nim': {
