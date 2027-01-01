@@ -28,8 +28,8 @@ export const COLLECTIONS: Collection[] = [
 			'Every AI API you can call for free without handing over a card: rate limits, context windows and base URLs, checked against each provider.',
 		heading: 'Free AI APIs that never ask for a card',
 		intro: [
-			'None of the providers below take payment details to get started. Most want an email address; a couple want nothing at all. NVIDIA NIM, ModelScope, SiliconFlow, Zhipu and Alibaba Model Studio ask for a phone number instead — still no card.',
-			'They are sorted by how much they actually give you. If you only try one, start with Groq for speed (100 requests a day per model) or Google AI Studio for room (1,500 a day and 1M of context).'
+			'None of the providers below take payment details to get started. Most want an email address. NVIDIA NIM, ModelScope, SiliconFlow and Zhipu ask for a phone number instead — still no card.',
+			'They are sorted by how much they actually give you. If you only try one, start with Groq for speed (100 requests a day per model) or Google AI Studio for room (1M of context).'
 		],
 		layout: 'table',
 		filter: (resource) => isProvider(resource) && resource.noCard,
@@ -50,19 +50,20 @@ export const COLLECTIONS: Collection[] = [
 		slug: 'free-ai-apis-without-signup',
 		title: 'Free AI APIs with no sign-up at all',
 		description:
-			'AI APIs you can call right now without an account: no email, no key, no dashboard. Base URLs and limits for every option.',
+			'AI APIs you can call right now without an account: no email, no key, no dashboard. What is left, its base URL and its limits.',
 		heading: 'Free AI APIs with no account needed',
 		intro: [
-			'A short list, because almost nobody does this. These endpoints answer without a key, or with a placeholder one — you can paste the base URL into a terminal and get a completion back before you finish reading this sentence.',
+			'One name, because almost nobody does this any more. LLM7.io now bills every call and OVHcloud stops anonymous callers after one request. Kilo’s gateway still answers its free models without a key — paste the base URL into a terminal and you get a completion back.',
 			'The trade is a low ceiling and no guarantees. Fine for a first test or a throwaway script; anything you rely on wants an account somewhere else on this site.'
 		],
 		layout: 'table',
-		filter: (resource) => isProvider(resource) && Boolean(resource.noSignup),
+		filter: (resource) =>
+			Boolean(PROVIDERS[resource.id]) && resource.category !== 'local' && Boolean(resource.noSignup),
 		faq: [
 			{
 				question: 'How can an API be free with no account?',
 				answer:
-					'The provider rate-limits by IP instead of by key. That is why the ceilings are low — LLM7.io allows 10 requests a minute anonymously, OVHcloud just 2.'
+					'The provider rate-limits by IP instead of by key. That is why the ceiling is low — Kilo allows 100 requests an hour, and 300 once you sign in.'
 			},
 			{
 				question: 'Is anonymous access private?',
@@ -137,12 +138,12 @@ export const COLLECTIONS: Collection[] = [
 			{
 				question: 'Which free model is good enough to code with?',
 				answer:
-					'Nemotron 3 Ultra and Laguna on NVIDIA NIM, plus Groq’s GPT-OSS 120B, are the strongest free options for agentic work. Qwen Coder is the best small model if you are running locally.'
+					'Kimi K3.1 Pro and Nemotron 3 Ultra on NVIDIA NIM, plus GLM 5.3 on OpenRouter, are the strongest free options for agentic work. Qwen Coder is the best small model if you are running locally.'
 			},
 			{
 				question: 'Will a free tier survive an agent?',
 				answer:
-					'Agents are token-hungry — a single task can run dozens of calls. Google’s 1,500-a-day Gemini tier or NIM’s 40-a-minute cap hold up; a 5-requests-a-minute trial will not. Check the rate limit, not just the daily total.'
+					'Agents are token-hungry — a single task can run dozens of calls. NIM’s 40-a-minute cap or Kilo’s 100 an hour hold up; 50 or 100 requests a day will not. Check the daily total, not just the rate limit.'
 			}
 		]
 	}

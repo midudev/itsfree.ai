@@ -11,12 +11,12 @@ export const FAQ: FaqEntry[] = [
 	{
 		question: 'Is there a free AI API that needs no credit card?',
 		answer:
-			'Most providers on this page work without one. Google AI Studio gives 1,500 Gemini requests a day on an email. Groq is the fastest, on 100 a day per model. LLM7.io and Kilo’s :free models need no account at all. NVIDIA NIM, ModelScope, SiliconFlow, Zhipu and Alibaba ask for a phone number, never a card. Cerebras and Nebius want a payment method for their starter credit.'
+			'Most providers on this page work without one. Google AI Studio and Groq only want an account, and OpenRouter gives 50 requests a day on its :free models. Kilo’s free models need no account at all. NVIDIA NIM, ModelScope, SiliconFlow and Zhipu ask for a phone number, never a card. Vercel, Cerebras, OVHcloud, Alibaba and Nebius want a payment method first.'
 	},
 	{
 		question: 'Which free tier has the highest limits?',
 		answer:
-			'By requests, Google AI Studio at 1,500 a day, or NVIDIA NIM at 40 a minute with no published daily cap. By tokens, Cerebras at a million a day on its $5 credit. By context, Gemini, NIM and DeepSeek V4 at 1M. There is no single winner, which is why the table above sorts.'
+			'On paper, SiliconFlow: 1,000 requests and at least 50,000 tokens a minute on each free chat model, but it needs Chinese identity documents. Without those, NVIDIA NIM at 40 requests a minute with no published daily cap, or Groq at 200,000 tokens a day on each model. By context, Gemini, NIM and OpenRouter reach 1M. Google only shows your limits inside AI Studio. There is no single winner, which is why the table above sorts.'
 	},
 	{
 		question: 'Can I ship something to production on a free tier?',

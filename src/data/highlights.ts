@@ -32,8 +32,8 @@ export const HIGHLIGHTS: Highlight[] = [
 		name: 'Google AI Studio',
 		host: 'aistudio.google.com',
 		why: 'A million tokens of context on the free tier, and it reads images, audio and video as happily as text.',
-		stat: '1,500',
-		statLabel: 'requests / day',
+		stat: '30',
+		statLabel: 'free models',
 		context: '1M',
 		cta: 'Set it up',
 		href: '/provider/google-ai-studio/'
@@ -42,9 +42,9 @@ export const HIGHLIGHTS: Highlight[] = [
 		id: 'nvidia-nim',
 		name: 'NVIDIA NIM',
 		host: 'build.nvidia.com',
-		why: 'The widest free catalogue anywhere: 82 open models, DeepSeek V4 and Nemotron included. Phone number, no card.',
-		stat: '82',
-		statLabel: 'free models',
+		why: 'Kimi K3.1 Pro, GLM 5.3 Flash and Nemotron 3 Ultra without paying, at up to 40 requests a minute. Phone number, no card.',
+		stat: '40',
+		statLabel: 'requests / minute',
 		context: '1M',
 		cta: 'Set it up',
 		href: '/provider/nvidia-nim/'
