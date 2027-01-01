@@ -276,31 +276,36 @@ export const PROVIDERS: Record<string, Provider> = {
 		baseUrl: 'https://api-inference.modelscope.cn/v1',
 		apiKeyUrl: 'https://modelscope.cn/my/myaccesstoken',
 		envVar: 'MODELSCOPE_API_KEY',
-		exampleModel: 'MiniMax/MiniMax-M3',
+		exampleModel: 'Qwen/Qwen3.8-27B',
 		requirement: 'phone',
-		verified: '2026-09-02',
-		freeModels: 50,
+		verified: '2027-01-01',
+		freeModels: 29,
 		maxContext: '1M',
-		rateLimit: '2,000 requests/day across all models',
-		modalities: ['text', 'image', 'audio', 'video', 'vision', 'reasoning'],
+		rateLimit: '200 credits/day for logging in, +50 with Alibaba Cloud linked; a call costs 0.5, 1 or 2',
+		modalities: ['text', 'code', 'vision', 'image', 'reasoning'],
 		openaiCompatible: true,
-		gotchas: ['Registration needs a Chinese phone number for some account types.']
+		gotchas: [
+			'The key only works after you link an Alibaba Cloud account with real-name verification, which for individuals goes through Alipay.',
+			'Credits are granted when you log in that day and expire the same day.',
+			'Not for production: calling on after a 429 can get the account restricted or banned.'
+		]
 	},
 	zai: {
 		baseUrl: 'https://open.bigmodel.cn/api/paas/v4',
-		apiKeyUrl: 'https://open.bigmodel.cn/usercenter/apikeys',
+		apiKeyUrl: 'https://bigmodel.cn/usercenter/proj-mgmt/apikeys',
 		envVar: 'ZHIPU_API_KEY',
 		exampleModel: 'glm-4.7-flash',
 		requirement: 'phone',
-		verified: '2026-09-02',
-		freeModels: 4,
+		verified: '2027-01-01',
+		freeModels: 6,
 		maxContext: '200K',
 		rateLimit: 'Concurrency set per account in the console',
-		modalities: ['text', 'image', 'video', 'reasoning'],
+		modalities: ['text', 'vision', 'reasoning', 'image', 'video'],
 		openaiCompatible: true,
 		gotchas: [
-			'The Flash models are the free ones (glm-4.7-flash, glm-4.5-flash). glm-4.7, glm-5 and glm-5.2 bill per token.',
-			'open.bigmodel.cn wants a Chinese phone number. The international portal at z.ai is email-only.'
+			'Only the Flash ids listed here are free. GLM 5.3 Flash is paid despite the name, and so are GLM 4.7, 5 and 5.4.',
+			'bigmodel.cn accepts foreign phone numbers, and the API does not force identity verification.',
+			'z.ai is the international portal: a separate account on api.z.ai/api/paas/v4, with GLM 4.7 Flash also listed as free.'
 		]
 	},
 	ovhcloud: {
@@ -345,36 +350,39 @@ export const PROVIDERS: Record<string, Provider> = {
 		baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
 		apiKeyUrl: 'https://bailian.console.alibabacloud.com/?apiKey=1',
 		envVar: 'DASHSCOPE_API_KEY',
-		exampleModel: 'qwen3.7-plus',
-		requirement: 'phone',
-		verified: '2026-09-02',
+		exampleModel: 'qwen3.8-flash',
+		requirement: 'card',
+		verified: '2027-01-01',
+		freeModels: 51,
 		maxContext: '1M',
-		rateLimit: '1M tokens per model for 90 days on the Singapore / International endpoint',
-		modalities: ['text', 'image', 'code'],
+		rateLimit: 'Usually 1M tokens per eligible model for 90 days, Singapore region only',
+		modalities: ['text', 'code', 'vision', 'image', 'video', 'audio'],
 		openaiCompatible: true,
 		docsUrl: 'https://www.alibabacloud.com/help/en/model-studio/',
 		sdk: { id: 'dashscope', name: 'DashScope SDK', pip: 'dashscope' },
 		gotchas: [
-			'Use the -intl host outside mainland China; the domestic one rejects foreign accounts.',
-			'An Alibaba Cloud account needs a phone number that matches the country you picked at sign-up.',
-			'qwen3-plus is not a current id. The plus line is qwen3.5-plus / qwen3.6-plus / qwen3.7-plus.'
+			'Turn on Free Quota Only in the console first. It is off by default, and once the quota runs out you are billed.',
+			'Sign-up asks for a mobile number, a payment method and a billing address. Virtual cards are refused.',
+			'Only models marked as eligible have quota, and only in the Singapore region. Use the -intl host.',
+			'Image, video and speech models have smaller quotas in images, seconds or characters.'
 		]
 	},
 	siliconflow: {
 		baseUrl: 'https://api.siliconflow.cn/v1',
 		apiKeyUrl: 'https://cloud.siliconflow.cn/account/ak',
 		envVar: 'SILICONFLOW_API_KEY',
-		exampleModel: 'Qwen/Qwen3-8B',
+		exampleModel: 'Qwen/Qwen3.5-4B',
 		requirement: 'phone',
-		verified: '2026-09-02',
-		freeModels: 3,
-		maxContext: '131K',
-		rateLimit: 'Per-model caps after identity verification',
-		modalities: ['text'],
+		verified: '2027-01-01',
+		freeModels: 15,
+		maxContext: '262K',
+		rateLimit: '1,000 requests/minute and 50K–80K tokens/minute per free chat model',
+		modalities: ['text', 'vision', 'image', 'audio', 'embedding'],
 		openaiCompatible: true,
 		gotchas: [
-			'The China console (siliconflow.cn) registers with an SMS to a mainland number. Identity verification unlocks the standing free set.',
-			'DeepSeek-R1 and DeepSeek-V3 on SiliconFlow are paid. The standing free set is smaller open weights after KYC.'
+			'Nothing works until you pass identity verification, and the online check only takes Chinese documents plus an Alipay face scan.',
+			'Keys created before 9 December 2026 stopped working on 1 January 2027 after a leak. Create a new one.',
+			'The free set is small open weights. The large models on this host are paid.'
 		]
 	},
 	nebius: {

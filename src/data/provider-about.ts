@@ -52,12 +52,12 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'1M of context, thinking or not on the same id — the old chat/reasoner split is gone. No card to start. If you want DeepSeek without going through a router, this is the door. Docs live at api-docs.deepseek.com.'
 	],
 	'cloud-modelscope': [
-		'ModelScope is Alibaba’s public model hub. The inference API puts a large free catalogue in front of you — 50 models on the live list, MiniMax M3, Qwen 3.8, DeepSeek V4 and GLM among them — at 2,000 requests a day, OpenAI-compatible.',
-		'Sign-up wants a phone number — often a Chinese one — before the inference key works. 1M context on the long models. If you specifically want Qwen from the source, Alibaba Model Studio is the other door; ModelScope is the wider zoo.'
+		'ModelScope is Alibaba’s public model hub. Its inference API, OpenAI-compatible, now runs on daily credits instead of a flat 2,000 requests: 200 for logging in and 50 more with Alibaba Cloud linked. A call costs 0.5, 1 or 2 credits, so the day is worth about 125 to 500 calls.',
+		'We count 29 models served on those credits, Qwen 3.8 27B, Qwen4 35B, DeepSeek V4.1 Flash and GLM 4.7 Flash among them. Sign-up wants a phone number, and the API wants a linked Alibaba Cloud account with its identity check done, which is hard to pass from outside China.'
 	],
 	zai: [
-		'Z.ai is Zhipu’s API, the lab behind GLM. The Flash line is the permanent free tier — glm-4.7-flash and glm-4.5-flash. GLM-5, GLM-5.2 and glm-4.7 bill per token. OpenAI-compatible at open.bigmodel.cn/api/paas/v4.',
-		'open.bigmodel.cn wants a Chinese phone number. The international portal at z.ai is email-only and a different account. Concurrency is per account and model, shown in the console. Flash chat goes to 200K.'
+		'Z.ai is Zhipu’s API, the lab behind GLM. Six models are free: GLM 4.7 Flash for text, GLM 4.6V Flash and 4.1V Thinking Flash for vision, GLM 4 Flash, CogView 3 Flash for images and CogVideoX Flash for video. OpenAI-compatible at open.bigmodel.cn/api/paas/v4.',
+		'Sign-up takes a phone number, foreign ones included. Concurrency is per account and model, shown in the console. Text goes to 200K of context. The international portal at z.ai is a different account with its own host.'
 	],
 	ovhcloud: [
 		'OVHcloud AI Endpoints is European serverless inference, hosted in France. The catalog lists 33 models and prices eight of them at €0: Olala mini, Summarise and Translate, four NVIDIA Riva TTS voices (EN/DE/ES/IT), and Stable Diffusion XL until 10 February 2027.',
@@ -68,12 +68,12 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'The free models answer without a key — no email, no account. Anonymous traffic is 100 requests an hour per IP; signing in raises it to 300. A Kilo account is otherwise only needed for paid models or to bring your own upstream key.'
 	],
 	alibaba: [
-		'Alibaba Model Studio (DashScope) is Qwen from the people who train it. International accounts must use the -intl host; the China endpoint rejects foreign keys. New users get 1M tokens per model for 90 days on the Singapore / International scope.',
-		'An Alibaba Cloud account needs a phone number that matches the country you picked at sign-up — not just an email. The plus line is qwen3.5-plus, qwen3.6-plus, qwen3.7-plus — qwen3-plus is not a current id. Long variants still reach 1M of context. OpenAI-compatible via /compatible-mode/v1.'
+		'Alibaba Model Studio (DashScope) is Qwen from the people who train it. New users get a one-off quota, usually 1M tokens per eligible model for 90 days, in the Singapore region. Qwen4 Max, Qwen 3.8 Max and Flash, Qwen 3.8 27B and DeepSeek V4 Pro are on the list.',
+		'The account needs a phone number, a payment method and a billing address, and billing starts on its own when the quota ends unless you turn on Free Quota Only. Alibaba says it never trains on your data. OpenAI-compatible via /compatible-mode/v1, with up to 1M of context.'
 	],
 	siliconflow: [
-		'SiliconFlow hosts Chinese open weights. The China console registers with SMS to a mainland number; identity verification then unlocks a small standing free set. DeepSeek-R1 and DeepSeek-V3 on this host are paid. Caps are per model, shown in the console, not a global 30 RPM.',
-		'OpenAI-compatible at api.siliconflow.cn/v1, 131K of context. A Chinese platform; expect the console in that language. Fine if the specific free weights are what you want.'
+		'SiliconFlow hosts Chinese open weights, and 15 of them cost nothing: Qwen 3.5 4B, Qwen 3 8B, GLM 4 9B, DeepSeek OCR, the BGE embeddings and a few more. Free chat models get 1,000 requests a minute each, OpenAI-compatible at api.siliconflow.cn/v1, with up to 262K of context.',
+		'The catch is the identity check. Since May 2026 an unverified account cannot use the platform, and online verification only accepts Chinese documents. SiliconFlow says it does not train on your data. From outside China, look elsewhere first.'
 	],
 	nebius: [
 		'Nebius Token Factory (still billed as AI Studio in older consoles) is a European inference studio: dozens of open models, dual “fast” vs “base” prices, and $1 of trial credit for 30 days. Claiming it needs a payment method.',
