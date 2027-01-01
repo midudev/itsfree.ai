@@ -120,10 +120,6 @@
 			"src": "/icons/nebius.svg",
 			"tone": "dark"
 		},
-		"nscale": {
-			"src": "/icons/nscale.png",
-			"tone": "dark"
-		},
 		"nvidia-nim": {
 			"src": "/icons/nvidia-nim.png",
 			"tone": "dark"

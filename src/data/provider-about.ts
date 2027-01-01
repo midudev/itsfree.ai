@@ -83,10 +83,6 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'SiliconFlow hosts Chinese open weights. The China console registers with SMS to a mainland number; identity verification then unlocks a small standing free set. DeepSeek-R1 and DeepSeek-V3 on this host are paid. Caps are per model, shown in the console, not a global 30 RPM.',
 		'OpenAI-compatible at api.siliconflow.cn/v1, 131K of context. A Chinese platform; expect the console in that language. Fine if the specific free weights are what you want.'
 	],
-	nscale: [
-		'Nscale is a European GPU cloud with serverless inference. New accounts get $5 of starter credit, then pay-as-you-go. There is no published RPM and no standing free catalogue of two models.',
-		'OpenAI-compatible at inference.api.nscale.com/v1, 128K context, no card to claim the credit. EU-hosted. Treat the five dollars as a trial, not a contract.'
-	],
 	nebius: [
 		'Nebius Token Factory (still billed as AI Studio in older consoles) is a European inference studio: dozens of open models, dual “fast” vs “base” prices, and $1 of trial credit for 30 days. Claiming it needs a payment method.',
 		'Not a standing free tier — when the dollar is gone you top up. Llama 3.3 70B is the example id in their current OpenAPI. OpenAI-compatible at api.studio.nebius.com/v1.'

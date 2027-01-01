@@ -252,10 +252,6 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 	"nebius": [
 		{ id: 'meta-llama/Llama-3.3-70B-Instruct', name: 'Llama 3.3 70B' },
 	],
-	"nscale": [
-		{ id: 'meta-llama/Llama-4-Scout-17B-Instruct', name: 'Llama 4 Scout' },
-		{ id: 'meta-llama/Llama-3.3-70B-Instruct', name: 'Llama 3.3 70B' },
-	],
 	"nvidia-nim": [
 		{ id: '01-ai/yi-large', name: 'yi-large' },
 		{ id: 'adept/fuyu-8b', name: 'fuyu-8b' },

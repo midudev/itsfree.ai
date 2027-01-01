@@ -603,18 +603,6 @@ export const RESOURCES: Resource[] = [
 		openaiCompatible: true
 	},
 	{
-		id: 'nscale',
-		name: 'Nscale',
-		url: 'https://console.nscale.com/',
-		description: 'European GPU cloud. New accounts get a $5 credit, then pay-as-you-go.',
-		category: 'api',
-		quota: '$5 starter credit',
-		limits: ['128K context', 'No published RPM'],
-		models: ['llama-3-3-70b'],
-		noCard: true,
-		openaiCompatible: true
-	},
-	{
 		id: 'isbetter-ai',
 		name: 'isbetter.ai',
 		url: 'https://isbetter.ai',

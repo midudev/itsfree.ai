@@ -410,20 +410,6 @@ export const PROVIDERS: Record<string, Provider> = {
 			'DeepSeek-R1 and DeepSeek-V3 on SiliconFlow are paid. The standing free set is smaller open weights after KYC.'
 		]
 	},
-	nscale: {
-		baseUrl: 'https://inference.api.nscale.com/v1',
-		apiKeyUrl: 'https://console.nscale.com/',
-		envVar: 'NSCALE_API_KEY',
-		exampleModel: 'meta-llama/Llama-4-Scout-17B-Instruct',
-		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 2,
-		maxContext: '128K',
-		rateLimit: '$5 starter credit, no published RPM',
-		modalities: ['text'],
-		openaiCompatible: true,
-		gotchas: ['Not a standing free catalogue — a $5 credit to start, then pay-as-you-go.']
-	},
 	nebius: {
 		baseUrl: 'https://api.studio.nebius.com/v1',
 		apiKeyUrl: 'https://studio.nebius.com/settings/api-keys',
