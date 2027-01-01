@@ -177,6 +177,26 @@ export const PROVIDERS: Record<string, Provider> = {
 			'vaaya/free points at DeepSeek V4.1 Flash. Paid models on the same key need prepaid credit. Free models are not served in mainland China.'
 		]
 	},
+	tokenharbor: {
+		baseUrl: 'https://tokenharbor.ai/v1',
+		apiKeyUrl: 'https://tokenharbor.ai/dashboard/api-keys',
+		envVar: 'TOKEN_HARBOR_API_KEY',
+		exampleModel: 'deepseek-v4.1-flash:free',
+		requirement: 'email',
+		verified: '2027-01-01',
+		freeModels: 4,
+		maxContext: '1M',
+		rateLimit: '60 requests/minute, 1,800 requests/hour per account (100/minute, 3,000/hour per IP)',
+		modalities: ['text', 'code', 'reasoning'],
+		openaiCompatible: true,
+		docsUrl: 'https://tokenharbor.ai/docs',
+		gotchas: [
+			'Free models are off until you turn them on under Data & privacy in the dashboard; :free calls answer 403 before that.',
+			'The free allowance is value-based (a share of list price, size unpublished) and resets on a rolling 7-day window that starts with your first free request.',
+			'Ids ending in :free are the zero-cost ones; the same id without the suffix bills your wallet.',
+			'Free-route prompts and responses may be kept and read by staff. Paid routes are not, and free accounts also cap a request at 4 MB.'
+		]
+	},
 	'vercel-ai-gateway': {
 		baseUrl: 'https://ai-gateway.vercel.sh/v1',
 		apiKeyUrl: 'https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys',
