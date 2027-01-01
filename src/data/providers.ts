@@ -84,19 +84,20 @@ export const PROVIDERS: Record<string, Provider> = {
 		baseUrl: 'https://integrate.api.nvidia.com/v1',
 		apiKeyUrl: 'https://build.nvidia.com/settings/api-keys',
 		envVar: 'NVIDIA_API_KEY',
-		exampleModel: 'deepseek-ai/deepseek-v4-flash-0731',
+		exampleModel: 'nvidia/nemotron-3-ultra-550b-a55b',
 		requirement: 'phone',
-		verified: '2026-09-02',
-		freeModels: 82,
+		verified: '2027-01-01',
+		freeModels: 18,
 		maxContext: '1M',
 		rateLimit: 'Up to 40 requests/minute',
-		modalities: ['text', 'image', 'audio', 'video', 'vision', 'embedding', 'rerank', 'reasoning'],
+		modalities: ['text', 'image', 'audio', 'video', 'vision', 'reasoning'],
 		openaiCompatible: true,
 		docsUrl: 'https://docs.nvidia.com/nim/',
 		gotchas: [
 			'Phone verification is required, but no credit card.',
-			'Meant for evaluation, not production traffic.',
-			'The live /v1/models list is 82 ids; GLM 5.2 is not among them.'
+			'Meant for evaluation, not production traffic. Your input and output are recorded and can be used to improve NVIDIA’s AI models.',
+			'The live /v1/models list has 33 ids, but only 18 have a free endpoint today. The rest are retired or paid.',
+			'40 requests a minute is the ceiling. It varies by model and drops when the endpoint is busy.'
 		]
 	},
 	openrouter: {
@@ -105,16 +106,17 @@ export const PROVIDERS: Record<string, Provider> = {
 		envVar: 'OPENROUTER_API_KEY',
 		exampleModel: 'openrouter/free',
 		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 18,
+		verified: '2027-01-01',
+		freeModels: 20,
 		maxContext: '1M',
 		rateLimit: '20 requests/minute, 50 requests/day; a $10 top-up raises the day to 1,000',
-		modalities: ['text', 'image', 'audio', 'video', 'speech', 'embeddings', 'rerank', 'reasoning'],
+		modalities: ['text', 'image', 'audio', 'video', 'speech', 'reasoning'],
 		openaiCompatible: true,
 		docsUrl: 'https://openrouter.ai/docs',
 		gotchas: [
-			'Model ids ending in :free are the zero-cost ones; the same model without the suffix bills you.',
-			'Set the HTTP-Referer and X-Title headers to appear on the public leaderboards.'
+			'Model ids ending in :free are the zero-cost ones; the same model without the suffix bills you, and so do web search and other plugins on a :free call.',
+			'Failed attempts count toward the daily cap, and a negative balance blocks the free models.',
+			'The four Perplexity decider ids expire on 8 January 2027.'
 		]
 	},
 	'amd-radeon': {
@@ -141,19 +143,19 @@ export const PROVIDERS: Record<string, Provider> = {
 		baseUrl: 'https://router.requesty.ai/v1',
 		apiKeyUrl: 'https://app.requesty.ai/api-keys',
 		envVar: 'REQUESTY_API_KEY',
-		exampleModel: 'nvidia/nemotron-3-super-120b-a12b',
+		exampleModel: 'google/gemma-4-31b-it',
 		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 12,
+		verified: '2027-01-01',
+		freeModels: 4,
 		maxContext: '1M',
 		rateLimit: '20 requests/minute, 200 requests/day',
-		modalities: ['text', 'image', 'vision', 'reasoning'],
+		modalities: ['text', 'vision', 'reasoning'],
 		openaiCompatible: true,
 		docsUrl: 'https://docs.requesty.ai/features/free-models',
 		gotchas: [
-			'Only the $0 ids are free. The rest of the 600+ catalogue is pay-as-you-go plus 5%.',
+			'Only the $0 ids are free. The rest of the catalogue is pay-as-you-go plus 5%.',
 			'The 200 requests/day and 20/minute caps are shared across every free model. Paying orgs get 1,000/day and 60/minute.',
-			'The docs table lists 9 free ids; live /v1/models has 12 at $0. Laguna here is 33K, not the 256K NIM window. nemotron-3.5-content-safety is a classifier.'
+			'The three NVIDIA models are marked as used for training. Gemma 4 31B is not.'
 		]
 	},
 	vaaya: {
@@ -177,21 +179,22 @@ export const PROVIDERS: Record<string, Provider> = {
 	},
 	'vercel-ai-gateway': {
 		baseUrl: 'https://ai-gateway.vercel.sh/v1',
-		apiKeyUrl: 'https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai',
+		apiKeyUrl: 'https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys',
 		envVar: 'AI_GATEWAY_API_KEY',
 		exampleModel: 'openai/gpt-oss-120b',
-		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 12,
+		requirement: 'card',
+		verified: '2027-01-01',
+		freeModels: 127,
 		maxContext: '1M',
-		rateLimit: 'Per-model caps on the free tier; 429 if you burst',
+		rateLimit: 'Lower per-model caps on the free tier; 429 if you burst',
 		modalities: ['text', 'image', 'reasoning'],
 		openaiCompatible: true,
 		docsUrl: 'https://vercel.com/docs/ai-gateway',
 		gotchas: [
-			'The $5 monthly credit only spends on the Free Tier subset. Claude Opus/Sonnet 5, Gemini 3.7 and GPT-5.6 are paid.',
+			'The team must add a valid payment method before the free credit works.',
+			'The $5 monthly credit only spends on the free-tier subset. Claude, Gemini 4 and GPT-6 are paid.',
 			'Buying AI Gateway Credits moves the team to the paid tier and the monthly $5 stops.',
-			'Browse vercel.com/ai-gateway/models?freeTier=true for the full subset — we list the current standouts, not every id.'
+			'The list below is the language models. Image, speech, embedding and other free ids are at vercel.com/ai-gateway/models?freeTier=true.'
 		]
 	},
 	cerebras: {
@@ -321,20 +324,21 @@ export const PROVIDERS: Record<string, Provider> = {
 		]
 	},
 	'kilo-code': {
-		baseUrl: 'https://api.kilo.ai/api/gateway',
-		apiKeyUrl: 'https://kilo.ai',
+		baseUrl: 'https://ai-gateway.kilo.ai/api/v1',
+		apiKeyUrl: 'https://app.kilo.ai/profile',
 		envVar: 'KILO_API_KEY',
-		exampleModel: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+		exampleModel: 'kilo-auto/free',
 		requirement: 'none',
-		verified: '2026-09-02',
-		freeModels: 19,
+		verified: '2027-01-01',
+		freeModels: 11,
 		maxContext: '1M',
-		rateLimit: '200 requests per hour per IP',
+		rateLimit: '100 requests/hour per IP without an account, 300/hour signed in',
 		modalities: ['text', 'image', 'audio', 'video', 'code', 'reasoning'],
 		openaiCompatible: true,
 		gotchas: [
-			'Free :free models answer without a key. Anonymous traffic is 200 requests an hour per IP.',
-			'A Kilo account is only needed for paid models or to bring your own upstream key.'
+			'The free models answer without a key: 100 requests an hour per IP, or 300 an hour once you sign in.',
+			'Every free model is flagged as possibly training on prompts, so send no personal data.',
+			'kilo-auto/free picks a free model for you, which survives the changes in the list better than a fixed id.'
 		]
 	},
 	alibaba: {

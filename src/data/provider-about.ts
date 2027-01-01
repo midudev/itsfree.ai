@@ -12,28 +12,28 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'Limits are per model: 10 requests a minute, 100 a day and 200K tokens a day; Safeguard drops to 3 a minute. Whisper and Orpheus speech sit on the same 10 and 100. OpenAI-compatible at api.groq.com/openai/v1; they also ship a native SDK if you want it.'
 	],
 	'nvidia-nim': [
-		'NVIDIA NIM on build.nvidia.com is the evaluation endpoint for NIM microservices: one OpenAI-shaped API in front of the widest free catalogue here. The live /v1/models list is 82 ids — DeepSeek V4 Flash, Nemotron 3 Ultra, Laguna XS, Kimi K3, MiniMax M3.',
-		'A phone number, never a card. Up to 40 requests a minute and a million tokens of context on the long models. GLM 5.2 is not on the current list. NVIDIA says it is for evaluation, not production traffic — treat the key that way.'
+		'NVIDIA NIM on build.nvidia.com is the evaluation endpoint for NIM microservices: one OpenAI-shaped API in front of 18 models with a free endpoint. Kimi K3.1 Pro, GLM 5.3 Flash, MiniMax M3.1 Flash, Nemotron 3 Ultra, Step 5 Preview and Laguna XS are the ones worth a look. DeepSeek left in September 2026.',
+		'A phone number, never a card. Up to 40 requests a minute and a million tokens of context on the long models. NVIDIA says it is for evaluation, not production, and records what you send to improve its products — treat the key that way.'
 	],
 	openrouter: [
 		'OpenRouter is a router, not a lab. One key, one /api/v1 URL, and it fans the request out to whoever actually serves the model. Anything whose id ends in :free is $0 in and $0 out; the same model without the suffix bills you. The openrouter/free alias picks a free model that matches the request.',
-		'The free pool is 18 models right now — Nemotron 3 Ultra, MiniMax M3, Laguna and GLM 5.2 among them — with up to 1M of context. DeepSeek and Qwen no longer have a :free endpoint. New accounts get 20 requests a minute and 50 a day; a $10 top-up lifts the daily cap to 1,000. Set the HTTP-Referer and X-Title headers if you want to show up on their public leaderboards.'
+		'The free pool is 20 models right now — GLM 5.3, Nemotron 3 Ultra, Nemotron 3.5 Super VL, INTELLECT-4 and Gemma 4 31B among them — with up to 1M of context. MiniMax M3, Laguna and GLM 5.2 lost their :free ids. New accounts get 20 requests a minute and 50 a day; buying $10 of credits lifts the daily cap to 1,000.'
 	],
 	'amd-radeon': [
 		'AMD Radeon Cloud’s Token Factory is a shared OpenAI-compatible API on AMD GPUs. Log in at developer.amd.com.cn/radeon/tokenfactory, open a model card and copy the key. Base URL is developer.amd.com.cn/radeon/api/v1. Sixteen models are published today, DeepSeek V4 and V4.1 Flash, Qwen 3.8 27B, GLM 5.3 Flash and Gemma 4 31B among them.',
 		'It is free with a daily cap counted in points, which varies by account and resets at midnight in Beijing, plus 20 requests a minute. DeepSeek V4 Flash has 1M of context. AMD calls it a trial and development service, not one for production.'
 	],
 	requesty: [
-		'Requesty is an OpenAI-compatible gateway: one key from app.requesty.ai/api-keys, base URL router.requesty.ai/v1. The free slice is 12 models priced $0 — Nemotron 3 Ultra, Super, Nano and Lightning, Laguna XS and M, Gemma 4 31B, Leanstral 1.5, Muse Glimmer and Ling 3.0 Tiny. Super, Ultra and Lightning go to 1M of context.',
-		'New organisations get 200 requests a day and 20 a minute, shared across every free model, reset daily, no card. Paying organisations jump to 1,000 a day. The rest of the 600+ catalogue is pay-as-you-go plus 5%. EU traffic can use router.eu.requesty.ai/v1.'
+		'Requesty is an OpenAI-compatible gateway: one key from app.requesty.ai/api-keys, base URL router.requesty.ai/v1. The free slice has shrunk to four models priced $0: Gemma 4 31B, Nemotron 3 Ultra, Nemotron 3.5 Lightning and Nemotron 3 Nano Omni. Ultra and Lightning go to 1M of context.',
+		'New organisations get 200 requests a day and 20 a minute, shared across every free model, reset daily, no card. Paying organisations jump to 1,000 a day. The rest of the catalogue is pay-as-you-go plus 5%. EU traffic can use router.eu.requesty.ai/v1.'
 	],
 	vaaya: [
 		'Vaaya is an OpenAI-compatible API (chat completions, responses and embeddings): one key from vaaya.ai/free-llm-api/key, base URL vaaya.ai/api/llm/v1. The free slice is four open-weight models: GPT-OSS 120B, DeepSeek V4.1 Flash (1M context), Gemma 4 26B (images in) and GPT-OSS 20B, plus Qwen3 Embedding 8B, Kokoro 82M speech and Whisper Large v3 Turbo transcription.',
 		'Sign-up is free with no card; the key needs a GitHub account at least 90 days old; a newer one unlocks with a one-time $1 payment. 200,000 tokens a day and 30 requests a minute per account, reset at midnight IST. Prompts are not used to train models, though the request log keeps a short scrubbed prefix of the first message. The same key calls paid models once you add credit.'
 	],
 	'vercel-ai-gateway': [
-		'Vercel AI Gateway is one OpenAI-compatible URL in front of hundreds of models, at the provider’s list price with no markup. Every team gets $5 of credits a month on the Free Tier subset — GPT-OSS 120B, GPT-5.4 Mini, Gemma 4 31B, Gemini 2.5 Flash, Qwen 3.8 Flash Next, GLM 5.3 Flash, Kimi K2.7 Code, MiniMax M3, Nemotron 3 Super, Llama 4 Maverick, Grok 4.6, DeepSeek V3.2 Thinking. Email, no card. Base https://ai-gateway.vercel.sh/v1, key AI_GATEWAY_API_KEY.',
-		'The credit starts on the first request and refreshes monthly. Buy extra credits and the monthly $5 stops — you move to the paid tier. Free-tier requests are rate-limited per model (429 if you burst). Claude Opus/Sonnet 5, Gemini 3.7 and GPT-5.6 are not on that subset. The live filter is vercel.com/ai-gateway/models?freeTier=true.'
+		'Vercel AI Gateway is one OpenAI-compatible URL in front of hundreds of models, at the provider’s list price with no markup. Every team gets $5 of credits a month to spend on the free-tier subset: 127 language models, GPT-OSS 120B, GPT-5, DeepSeek V4.1 Flash, Llama 4 Maverick, MiniMax M3.1 Flash and Nemotron 3 Ultra among them. Base https://ai-gateway.vercel.sh/v1, key AI_GATEWAY_API_KEY.',
+		'It now needs a payment method on file before the credit unlocks. The credit starts on the first request and refreshes monthly. Buy extra credits and the monthly $5 stops — you move to the paid tier. Free-tier requests have lower caps per model, and bringing your own key needs the paid tier.'
 	],
 	cerebras: [
 		'Cerebras Cloud serves models from wafer-scale chips, which is why tokens come back in the thousands per second. The trial covers GPT-OSS 120B, Qwen 3.8 27B and, until 13 January 2027, a preview of Inkling 2 Small.',
@@ -64,8 +64,8 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'You need a key from a Public Cloud project with a payment method, which gives 400 requests a minute. The other 25 models are pay-as-you-go. Anonymous calls used to be the draw here, but today the endpoint stops after one. OpenAI-compatible at oai.endpoints.kepler.ai.cloud.ovh.net/v1. They say your data is not used to train.'
 	],
 	'kilo-code': [
-		'Kilo Code is a Cline fork, but the thing on this page is the gateway behind it: api.kilo.ai/api/gateway, OpenAI-compatible, one key, hundreds of models, 19 of them tagged :free right now — Nemotron, Laguna, MiniMax, Ling.',
-		'Free :free models answer without a key — no email, no account. Anonymous traffic is 200 requests an hour per IP. NVIDIA’s free endpoints on the gateway are trial-use only — no personal data. A Kilo account is only needed for paid models or to bring your own upstream key.'
+		'Kilo Code is an open-source coding agent, but the thing on this page is the gateway behind it: ai-gateway.kilo.ai/api/v1, OpenAI-compatible, hundreds of models, 11 of them free right now — Nemotron, INTELLECT-4 and Particle-1 among them. The Kilo CLI is a fork of OpenCode.',
+		'The free models answer without a key — no email, no account. Anonymous traffic is 100 requests an hour per IP; signing in raises it to 300. A Kilo account is otherwise only needed for paid models or to bring your own upstream key.'
 	],
 	alibaba: [
 		'Alibaba Model Studio (DashScope) is Qwen from the people who train it. International accounts must use the -intl host; the China endpoint rejects foreign keys. New users get 1M tokens per model for 90 days on the Singapore / International scope.',
