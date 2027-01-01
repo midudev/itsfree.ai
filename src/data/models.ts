@@ -155,7 +155,7 @@ export const MODELS: Model[] = [
 		vendor: 'deepseek',
 		apiId: 'deepseek-v4-flash',
 		description:
-			'The current DeepSeek family: V4 Flash, V4.1 Flash and V4 Pro, 1M of context, thinking as a switch rather than a second model. AMD Radeon Cloud and Vaaya serve it free.',
+			'The current DeepSeek family: V4 Flash, V4.1 Flash and V4 Pro, 1M of context, thinking as a switch rather than a second model. AMD Radeon Cloud, Vaaya and Token Harbor serve it free.',
 		context: '1M',
 		openWeights: true,
 		tags: ['open weights', 'reasoning', 'long context']

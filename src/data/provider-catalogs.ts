@@ -483,9 +483,7 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 	],
 	"tokenharbor": [
 		{ id: 'deepseek-v4.1-flash:free', name: 'DeepSeek V4.1 Flash' },
-		{ id: 'deepseek-v4-flash:free', name: 'DeepSeek V4 Flash' },
 		{ id: 'mimo-v2.6-flash:free', name: 'MiMo V2.6 Flash' },
-		{ id: 'mimo-v2.5:free', name: 'MiMo V2.5' },
 	],
 	"zai": [
 		{ id: 'glm-4.7-flash', name: 'GLM 4.7 Flash' },
