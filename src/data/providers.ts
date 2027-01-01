@@ -96,7 +96,7 @@ export const PROVIDERS: Record<string, Provider> = {
 		gotchas: [
 			'Phone verification is required, but no credit card.',
 			'Meant for evaluation, not production traffic. Your input and output are recorded and can be used to improve NVIDIA’s AI models.',
-			'The live /v1/models list has 33 ids, but only 18 have a free endpoint today. The rest are retired or paid.',
+			'The live /v1/models list has 33 ids, but only 18 have a free endpoint today. The rest are retired or marked as not free.',
 			'40 requests a minute is the ceiling. It varies by model and drops when the endpoint is busy.'
 		]
 	},

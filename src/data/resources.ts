@@ -146,7 +146,7 @@ export const RESOURCES: Resource[] = [
 		category: 'api',
 		quota: '$5 of credits per month',
 		limits: ['Free-tier model subset', '1M context', 'Card required'],
-		models: ['gpt-oss-120b', 'gpt-oss-20b', 'llama-3-3-70b', 'nemotron', 'nemotron-3-super', 'deepseek-v4', 'deepseek-v3', 'deepseek-r1', 'glm-4-7-flash', 'command-a', 'qwen-coder'],
+		models: ['gpt-oss-120b', 'gpt-oss-20b', 'llama-3-3-70b', 'nemotron', 'nemotron-3-super', 'deepseek-v4', 'deepseek-v3', 'deepseek-r1', 'glm-4-7-flash', 'command-a', 'qwen-coder', 'qwen-3-30b-a3b'],
 		noCard: false,
 		openaiCompatible: true,
 		pick: true
@@ -159,7 +159,7 @@ export const RESOURCES: Resource[] = [
 		category: 'api',
 		quota: 'Free up to a daily cap',
 		limits: ['20 requests/minute', '1M context', '16 models'],
-		models: ['deepseek-v4-flash', 'qwen-3-8-27b', 'qwen-3-8-flash-next', 'gemma-4-31b'],
+		models: ['deepseek-v4-flash', 'glm-5', 'qwen-3-8-27b', 'qwen-3-8-flash-next', 'gemma-4-31b'],
 		noCard: true,
 		openaiCompatible: true
 	},
@@ -356,7 +356,6 @@ export const RESOURCES: Resource[] = [
 		category: 'coding',
 		quota: '100 requests per hour',
 		limits: ['11 free models', 'VS Code and JetBrains', 'No sign-up on free models'],
-		models: ['nemotron'],
 		noCard: true,
 		noSignup: true
 	},

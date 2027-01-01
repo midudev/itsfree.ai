@@ -601,9 +601,7 @@ export function vendorOf(id: string): VendorId | undefined {
 const ALIASES: Array<[RegExp, string]> = [
 	[/qwen3?\.?8-27b/, 'qwen-3-8-27b'],
 	[/qwen3-30b-a3b/, 'qwen-3-30b-a3b'],
-	[/qwen3\.5[:.-]397b/, 'qwen-3-5-397b'],
 	[/qwen3\.8-flash-next/, 'qwen-3-8-flash-next'],
-	[/qwen3\.7-plus/, 'qwen-3-7-plus'],
 	[/qwen3-8b$/, 'qwen-3-8b'],
 	[/gpt-oss-120b|gpt-oss:120b/, 'gpt-oss-120b'],
 	[/^gpt-oss$/, 'gpt-oss-120b'],

@@ -96,11 +96,11 @@ export const MODELS: Model[] = [
 	},
 	{
 		slug: 'kimi-k2',
-		name: 'Kimi K3',
+		name: 'Kimi K3.1 Pro',
 		vendor: 'moonshot',
-		apiId: 'moonshotai/kimi-k3',
+		apiId: 'moonshotai/kimi-k3.1-pro',
 		description:
-			'Moonshot’s current open MoE. Strong at agentic tool use and coding. Free on NVIDIA NIM; Groq retired the old K2 ids.',
+			'Moonshot’s current open MoE. Strong at agentic tool use and coding. Free on NVIDIA NIM.',
 		context: '1M',
 		openWeights: true,
 		tags: ['open weights', 'agents', 'coding']
@@ -111,7 +111,7 @@ export const MODELS: Model[] = [
 		vendor: 'openai',
 		apiId: 'gpt-oss-120b',
 		description:
-			'OpenAI’s open-weights release. Runs on your own hardware, or free on Groq and Vaaya (`:free`). Cerebras still serves it on a $5 signup credit.',
+			'OpenAI’s open-weights release. Runs on your own hardware, or free on Groq, Cloudflare Workers AI and Vaaya (`:free`). Cerebras serves it on a $5 signup credit.',
 		context: '131K',
 		openWeights: true,
 		tags: ['open weights', 'reasoning']
@@ -144,7 +144,7 @@ export const MODELS: Model[] = [
 		vendor: 'meta',
 		apiId: 'llama-3.3-70b',
 		description:
-			'Meta’s classic open model. Nearly every free provider here serves it, which makes it the safest default.',
+			'Meta’s classic open model. Hosts are retiring it, but Cloudflare Workers AI still serves it free and every local runtime can.',
 		context: '128K',
 		openWeights: true,
 		tags: ['open weights', 'general purpose']
@@ -155,7 +155,7 @@ export const MODELS: Model[] = [
 		vendor: 'deepseek',
 		apiId: 'deepseek-v4-flash',
 		description:
-			'The current DeepSeek family: V4 Flash, V4.1 Flash and V4 Pro, 1M of context, thinking as a switch rather than a second model.',
+			'The current DeepSeek family: V4 Flash, V4.1 Flash and V4 Pro, 1M of context, thinking as a switch rather than a second model. AMD Radeon Cloud and Vaaya serve it free.',
 		context: '1M',
 		openWeights: true,
 		tags: ['open weights', 'reasoning', 'long context']
@@ -178,7 +178,7 @@ export const MODELS: Model[] = [
 		vendor: 'deepseek',
 		apiId: 'DeepSeek-V3.1',
 		description:
-			'The previous DeepSeek generation. Retired from the official API; SambaNova still hosts V3.1 on the free tier.',
+			'The previous DeepSeek generation. Retired from the official API; Vercel AI Gateway still serves V3.1 on its monthly credit.',
 		context: '128K',
 		openWeights: true,
 		tags: ['open weights', 'general purpose']
@@ -189,19 +189,19 @@ export const MODELS: Model[] = [
 		vendor: 'deepseek',
 		apiId: 'deepseek-ai/DeepSeek-R1',
 		description:
-			'The 2025 reasoner that made chain-of-thought open. Gone from DeepSeek’s own API; still free on a few hosts and as local weights.',
+			'The 2025 reasoner that made chain-of-thought open. Gone from DeepSeek’s own API; Vercel AI Gateway still serves it, and the weights run locally.',
 		context: '128K',
 		openWeights: true,
 		tags: ['open weights', 'reasoning']
 	},
 	{
 		slug: 'glm-5',
-		name: 'GLM 5.2',
+		name: 'GLM 5.3',
 		vendor: 'zai',
-		apiId: 'z-ai/glm-5.2',
+		apiId: 'z-ai/glm-5.3',
 		description:
-			'Z.ai’s current flagship. Excellent at coding and tool calling. Free on OpenRouter (`z-ai/glm-5.2:free`); on Z.ai itself GLM-5 bills per token.',
-		context: '200K',
+			'Z.ai’s open GLM 5.3. Excellent at coding and tool calling. Free on OpenRouter (`z-ai/glm-5.3:free`); NVIDIA NIM and AMD Radeon Cloud serve GLM 5.3 Flash.',
+		context: '1M',
 		openWeights: true,
 		tags: ['open weights', 'coding', 'agents']
 	},
@@ -211,7 +211,7 @@ export const MODELS: Model[] = [
 		vendor: 'zai',
 		apiId: 'glm-4.7-flash',
 		description:
-			'The permanent free line on Z.ai. 200K of context. glm-4.7, glm-5 and glm-5.2 on that host bill per token.',
+			'The permanent free line on Z.ai, and free on Cloudflare Workers AI too. 200K of context. The larger GLM models on Z.ai bill per token.',
 		context: '200K',
 		openWeights: true,
 		tags: ['open weights', 'coding', 'fast']
@@ -241,40 +241,16 @@ export const MODELS: Model[] = [
 		tags: ['open weights', 'fast', 'multilingual']
 	},
 	{
-		slug: 'qwen-3-7-plus',
-		name: 'Qwen 3.7 Plus',
-		vendor: 'alibaba',
-		apiId: 'qwen3.7-plus',
-		family: 'qwen3',
-		description:
-			'The current plus id on Alibaba Model Studio (Singapore / intl). 1M of context, 1M free tokens for 90 days. qwen3-plus is not a current id.',
-		context: '1M',
-		openWeights: false,
-		tags: ['long context', 'multilingual']
-	},
-	{
 		slug: 'qwen-3-30b-a3b',
 		name: 'Qwen 3 30B-A3B',
 		vendor: 'alibaba',
 		apiId: 'Qwen/Qwen3-30B-A3B',
 		family: 'qwen3',
 		description:
-			'The 30B MoE (3B active). Cloudflare serves @cf/qwen/qwen3-30b-a3b-fp8 on the free Workers AI pool.',
+			'The 30B MoE (3B active). Vercel AI Gateway serves it on the monthly credit, and it is small enough to run locally.',
 		context: '128K',
 		openWeights: true,
 		tags: ['open weights', 'moe']
-	},
-	{
-		slug: 'qwen-3-5-397b',
-		name: 'Qwen 3.5 397B',
-		vendor: 'alibaba',
-		apiId: 'qwen3.5:397b',
-		family: 'qwen3',
-		description:
-			'The 397B-A17B Qwen 3.5. Ollama Cloud’s current Qwen id is qwen3.5:397b.',
-		context: '256K',
-		openWeights: true,
-		tags: ['open weights', 'moe', 'long context']
 	},
 	{
 		slug: 'qwen-3-8b',
@@ -283,7 +259,7 @@ export const MODELS: Model[] = [
 		apiId: 'Qwen/Qwen3-8B',
 		family: 'qwen3',
 		description:
-			'The 8B Qwen 3 instruct. SiliconFlow’s free-tier example id; small enough to run locally too.',
+			'The 8B Qwen 3 instruct. Free on SiliconFlow, and small enough to run locally too.',
 		context: '131K',
 		openWeights: true,
 		tags: ['open weights', 'local', 'small']
@@ -327,7 +303,7 @@ export const MODELS: Model[] = [
 		vendor: 'google',
 		apiId: 'gemma-4-31b',
 		description:
-			'Google’s open 31B. Free on Google AI Studio and on AMD Radeon Cloud’s Token Factory.',
+			'Google’s open 31B. Free on Google AI Studio, OpenRouter (`:free`), Requesty and AMD Radeon Cloud.',
 		context: '262K',
 		openWeights: true,
 		tags: ['open weights', 'multimodal']
@@ -355,22 +331,12 @@ export const MODELS: Model[] = [
 		tags: ['rag', 'long context']
 	},
 	{
-		slug: 'phi-4',
-		name: 'Phi-4',
-		vendor: 'microsoft',
-		apiId: 'Phi-4',
-		description: 'Microsoft’s small model that punches far above its size on reasoning benchmarks.',
-		context: '16K',
-		openWeights: true,
-		tags: ['open weights', 'small', 'reasoning']
-	},
-	{
 		slug: 'nemotron',
 		name: 'Nemotron 3 Ultra',
 		vendor: 'nvidia',
 		apiId: 'nvidia/nemotron-3-ultra-550b-a55b',
 		description:
-			'NVIDIA’s 550B Ultra, tuned for agents and function calling. Free on NIM, OpenRouter (`:free`) and Requesty.',
+			'NVIDIA’s 550B Ultra, tuned for agents and function calling. Free on NVIDIA NIM, OpenRouter (`:free`) and Requesty.',
 		context: '1M',
 		openWeights: true,
 		tags: ['open weights', 'agents']
@@ -382,7 +348,7 @@ export const MODELS: Model[] = [
 		apiId: 'nvidia/nemotron-3-super-120b-a12b',
 		family: 'nemotron',
 		description:
-			'The 120B Super. Requesty’s docs example and a $0 id on that gateway; also `:free` on OpenRouter.',
+			'The 120B Super. Its free ids on OpenRouter and Requesty are gone; Vercel AI Gateway serves it on the monthly credit.',
 		context: '1M',
 		openWeights: true,
 		tags: ['open weights', 'agents']
@@ -393,7 +359,7 @@ export const MODELS: Model[] = [
 		vendor: 'poolside',
 		apiId: 'poolside/laguna-xs-2.1',
 		description:
-			'Poolside’s small coding model. OpenRouter’s free id is poolside/laguna-xs-2.1; Requesty serves poolside/laguna-xs.2 at 33K.',
+			'Poolside’s small coding model. Free on NVIDIA NIM as poolside/laguna-xs-2.1; the free ids on OpenRouter and Requesty are gone.',
 		context: '256K',
 		openWeights: false,
 		tags: ['coding']
