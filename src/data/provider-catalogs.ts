@@ -641,27 +641,3 @@ export function catalogFor(providerId: string, featured: CatalogModel[] = []): C
 	if (entries?.length) return entries.map(withSlug)
 	return featured.map(withSlug)
 }
-
-export interface HomepageChip {
-	name: string
-	slug?: string
-	vendor?: VendorId
-}
-
-function pinRank(row: CatalogRow): number {
-	if (row.slug === 'gpt-oss-120b' || /(^|\/)gpt-oss(-120b|:120b)?$/.test(normalize(row.id))) return 0
-	if (row.slug === 'qwen-3-8-27b' || /qwen3\.8-27b/i.test(row.id)) return 1
-	return 1000
-}
-
-/** Same models as the provider page, GPT-OSS 120B and Qwen 3.8 27B first. */
-export function homepageChips(providerId: string, featured: CatalogModel[] = []): HomepageChip[] {
-	return catalogFor(providerId, featured)
-		.map((row, index) => ({ row, index, pin: pinRank(row) }))
-		.sort((a, b) => a.pin - b.pin || a.index - b.index)
-		.map(({ row }) => ({
-			name: row.name,
-			slug: row.slug,
-			vendor: row.vendor
-		}))
-}

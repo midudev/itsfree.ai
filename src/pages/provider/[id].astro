@@ -221,7 +221,7 @@ const schemas = [
 
 		{
 			models.length > 0 && (
-				<section class="block">
+				<section class="block" id="models">
 					<h2>
 						Models you get for free
 						<span class="model-count">{models.length}</span>
@@ -644,6 +644,10 @@ const schemas = [
 
 	.model-filter input::placeholder {
 		color: var(--fg-faint);
+	}
+
+	#models {
+		scroll-margin-top: 72px;
 	}
 
 	.models {
