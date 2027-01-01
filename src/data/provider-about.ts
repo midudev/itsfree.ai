@@ -67,10 +67,6 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'Kilo Code is a Cline fork, but the thing on this page is the gateway behind it: api.kilo.ai/api/gateway, OpenAI-compatible, one key, hundreds of models, 19 of them tagged :free right now — Nemotron, Laguna, MiniMax, Ling.',
 		'Free :free models answer without a key — no email, no account. Anonymous traffic is 200 requests an hour per IP. NVIDIA’s free endpoints on the gateway are trial-use only — no personal data. A Kilo account is only needed for paid models or to bring your own upstream key.'
 	],
-	'opencode-zen': [
-		'OpenCode Zen is the optional model gateway the OpenCode team runs. You do not need it to use OpenCode; it is a curated list of models they have actually tested as coding agents, including a set that is free.',
-		'Sign in, copy the key, call opencode.ai/zen/v1. The documented Free set is six ids — Nemotron Ultra, Lightning, MiMo, Ling Flash, big-pickle, Muse Spark. DeepSeek V4 and GLM 5.2 on Zen are paid. Free ids can be promotional and go away.'
-	],
 	alibaba: [
 		'Alibaba Model Studio (DashScope) is Qwen from the people who train it. International accounts must use the -intl host; the China endpoint rejects foreign keys. New users get 1M tokens per model for 90 days on the Singapore / International scope.',
 		'An Alibaba Cloud account needs a phone number that matches the country you picked at sign-up — not just an email. The plus line is qwen3.5-plus, qwen3.6-plus, qwen3.7-plus — qwen3-plus is not a current id. Long variants still reach 1M of context. OpenAI-compatible via /compatible-mode/v1.'

@@ -128,10 +128,6 @@
 			"src": "/icons/opencode.svg",
 			"tone": "dark"
 		},
-		"opencode-zen": {
-			"src": "/icons/opencode-zen.svg",
-			"tone": "dark"
-		},
 		"openrouter": {
 			"src": "/icons/openrouter.png",
 			"tone": "light"

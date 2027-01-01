@@ -337,23 +337,6 @@ export const PROVIDERS: Record<string, Provider> = {
 			'A Kilo account is only needed for paid models or to bring your own upstream key.'
 		]
 	},
-	'opencode-zen': {
-		baseUrl: 'https://opencode.ai/zen/v1',
-		apiKeyUrl: 'https://opencode.ai/auth',
-		envVar: 'OPENCODE_API_KEY',
-		exampleModel: 'nemotron-3-ultra-free',
-		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 6,
-		maxContext: '1M',
-		modalities: ['text', 'audio', 'vision', 'reasoning'],
-		openaiCompatible: true,
-		docsUrl: 'https://opencode.ai/docs/zen/',
-		gotchas: [
-			'The documented Free set is six ids. deepseek-v4-flash and glm-5.2 on Zen are paid.',
-			'Free ids can be promotional and go away.'
-		]
-	},
 	alibaba: {
 		baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
 		apiKeyUrl: 'https://bailian.console.alibabacloud.com/?apiKey=1',

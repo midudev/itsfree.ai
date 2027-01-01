@@ -552,18 +552,6 @@ export const RESOURCES: Resource[] = [
 		openaiCompatible: true
 	},
 	{
-		id: 'opencode-zen',
-		name: 'OpenCode Zen',
-		url: 'https://opencode.ai/auth',
-		description: 'The model gateway behind OpenCode, with free coding models you can call from anywhere.',
-		category: 'api',
-		quota: '6 free models',
-		limits: ['1M context', 'Coding focused'],
-		models: ['nemotron'],
-		noCard: true,
-		openaiCompatible: true
-	},
-	{
 		id: 'siliconflow',
 		name: 'SiliconFlow',
 		url: 'https://cloud.siliconflow.cn/account/ak',

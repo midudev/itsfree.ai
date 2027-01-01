@@ -341,14 +341,6 @@ export const PROVIDER_CATALOGS: Record<string, CatalogModel[]> = {
 		{ id: 'writer/palmyra-med-70b-32k', name: 'palmyra-med-70b-32k' },
 		{ id: 'zyphra/zamba2-7b-instruct', name: 'zamba2-7b-instruct' },
 	],
-	"opencode-zen": [
-		{ id: 'nemotron-3-ultra-free', name: 'Nemotron 3 Ultra' },
-		{ id: 'nemotron-3-lightning-free', name: 'Nemotron 3 Lightning' },
-		{ id: 'mimo-free', name: 'MiMo' },
-		{ id: 'ling-flash-free', name: 'Ling Flash' },
-		{ id: 'big-pickle', name: 'big-pickle' },
-		{ id: 'muse-spark-free', name: 'Muse Spark' },
-	],
 	"openrouter": [
 		{ id: 'inclusionai/ling-3.0-flash-fin:free', name: 'Ling 3.0 Flash Fin' },
 		{ id: 'dots-studio/dots-3-note-preview:free', name: 'Dots3-Note Preview' },
