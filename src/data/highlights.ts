@@ -64,9 +64,9 @@ export const HIGHLIGHTS: Highlight[] = [
 		id: 'cerebras',
 		name: 'Cerebras',
 		host: 'cloud.cerebras.ai',
-		why: 'Wafer-scale silicon running GPT-OSS at thousands of tokens a second. $5 once at signup — stingy on requests, absurdly fast to answer.',
-		stat: '1M',
-		statLabel: 'tokens / day',
+		why: 'Wafer-scale silicon answering at thousands of tokens a second. $5 once at signup, card on file, 30 days to spend it.',
+		stat: '$5',
+		statLabel: 'one-time credit',
 		context: '65K',
 		cta: 'Set it up',
 		href: '/provider/cerebras/'

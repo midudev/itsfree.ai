@@ -20,8 +20,8 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'The free pool is 18 models right now — Nemotron 3 Ultra, MiniMax M3, Laguna and GLM 5.2 among them — with up to 1M of context. DeepSeek and Qwen no longer have a :free endpoint. New accounts get 20 requests a minute and 50 a day; a $10 top-up lifts the daily cap to 1,000. Set the HTTP-Referer and X-Title headers if you want to show up on their public leaderboards.'
 	],
 	'amd-radeon': [
-		'AMD Radeon Cloud’s Token Factory is a shared OpenAI-compatible API on AMD GPUs. Log in at developer.amd.com.cn/radeon/tokenfactory, open a Public Free Model API card, and copy the key. Base URL is developer.amd.com.cn/radeon/api/v1. The five shared ids today are DeepSeek-V4-Flash-0731, DeepSeek-V4-Flash-Vision-Exp, Qwen3.8-Flash-Next, MiniCPM-V46 and MiniCPM5-1B.',
-		'The daily API quota is $10 USD, which at current rates is about 10 million to 111 million input/output tokens, depending on the model. It resets every day. Dedicated Model APIs on the same page are not that pool — they spend account compute. DeepSeek V4 Flash still has 1M of context. No card to start.'
+		'AMD Radeon Cloud’s Token Factory is a shared OpenAI-compatible API on AMD GPUs. Log in at developer.amd.com.cn/radeon/tokenfactory, open a model card and copy the key. Base URL is developer.amd.com.cn/radeon/api/v1. Sixteen models are published today, DeepSeek V4 and V4.1 Flash, Qwen 3.8 27B, GLM 5.3 Flash and Gemma 4 31B among them.',
+		'It is free with a daily cap counted in points, which varies by account and resets at midnight in Beijing, plus 20 requests a minute. DeepSeek V4 Flash has 1M of context. AMD calls it a trial and development service, not one for production.'
 	],
 	requesty: [
 		'Requesty is an OpenAI-compatible gateway: one key from app.requesty.ai/api-keys, base URL router.requesty.ai/v1. The free slice is 12 models priced $0 — Nemotron 3 Ultra, Super, Nano and Lightning, Laguna XS and M, Gemma 4 31B, Leanstral 1.5, Muse Glimmer and Ling 3.0 Tiny. Super, Ultra and Lightning go to 1M of context.',
@@ -36,8 +36,8 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'The credit starts on the first request and refreshes monthly. Buy extra credits and the monthly $5 stops — you move to the paid tier. Free-tier requests are rate-limited per model (429 if you burst). Claude Opus/Sonnet 5, Gemini 3.7 and GPT-5.6 are not on that subset. The live filter is vercel.com/ai-gateway/models?freeTier=true.'
 	],
 	cerebras: [
-		'Cerebras Cloud serves models from wafer-scale chips, which is why GPT-OSS 120B comes back at thousands of tokens a second. The public catalogue is two models: gpt-oss-120b and gemma-4-31b.',
-		'Signup grants $5 once. A payment method unlocks the credit; it is not a standing free tier. After the five dollars you buy more. The request cap is 5 a minute, 30K tokens a minute, a million tokens a day, and the free window is 65K. Batch work rather than firing in a loop. OpenAI-compatible at api.cerebras.ai/v1.'
+		'Cerebras Cloud serves models from wafer-scale chips, which is why tokens come back in the thousands per second. The trial covers GPT-OSS 120B, Qwen 3.8 27B and, until 13 January 2027, a preview of Inkling 2 Small.',
+		'Signup grants $5 once. A verified payment method unlocks it, it expires after 30 days, and it is not a standing free tier. The cap depends on the model: 300 requests a minute on Qwen 3.8 27B, 5 on GPT-OSS 120B. The trial window is 65K. OpenAI-compatible at api.cerebras.ai/v1.'
 	],
 	'cloudflare-workers-ai': [
 		'Workers AI runs inference at Cloudflare’s edge, so a Worker can call a model without a round trip to a regional GPU farm. The free unit is 10,000 neurons a day, shared across the catalogue. Llama 3.3 70B, GPT-OSS 120B and Qwen 3.8 stay on that tier.',
@@ -64,8 +64,8 @@ export const PROVIDER_ABOUT: Record<string, string[]> = {
 		'open.bigmodel.cn wants a Chinese phone number. The international portal at z.ai is email-only and a different account. Concurrency is per account and model, shown in the console. Flash chat goes to 200K.'
 	],
 	ovhcloud: [
-		'OVHcloud AI Endpoints is European serverless inference, hosted in France. The public catalog at ovhcloud.com/en/public-cloud/ai-endpoints/catalog/ lists 19 live models. Seven of them are priced at €0: NVIDIA Riva TTS (EN/DE/ES/IT), Qwen3Guard-Gen 0.6B and 8B, and Stable Diffusion XL.',
-		'Llama 3.3 70B, GPT-OSS 20B/120B and Qwen 3.5/3.6 are pay-as-you-go with a key, but you can call any of them with no account at 2 requests a minute. A registered Public Cloud project jumps to 400 a minute and starts billing. OpenAI-compatible at oai.endpoints.kepler.ai.cloud.ovh.net/v1. They say prompts are not used to train.'
+		'OVHcloud AI Endpoints is European serverless inference, hosted in France. The catalog lists 33 models and prices eight of them at €0: Olala mini, Summarise and Translate, four NVIDIA Riva TTS voices (EN/DE/ES/IT), and Stable Diffusion XL until 10 February 2027.',
+		'You need a key from a Public Cloud project with a payment method, which gives 400 requests a minute. The other 25 models are pay-as-you-go. Anonymous calls used to be the draw here, but today the endpoint stops after one. OpenAI-compatible at oai.endpoints.kepler.ai.cloud.ovh.net/v1. They say your data is not used to train.'
 	],
 	'kilo-code': [
 		'Kilo Code is a Cline fork, but the thing on this page is the gateway behind it: api.kilo.ai/api/gateway, OpenAI-compatible, one key, hundreds of models, 19 of them tagged :free right now — Nemotron, Laguna, MiniMax, Ling.',

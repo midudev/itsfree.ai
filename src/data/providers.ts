@@ -121,19 +121,20 @@ export const PROVIDERS: Record<string, Provider> = {
 		baseUrl: 'https://developer.amd.com.cn/radeon/api/v1',
 		apiKeyUrl: 'https://developer.amd.com.cn/radeon/tokenfactory',
 		envVar: 'AMD_API_KEY',
-		exampleModel: 'DeepSeek-V4-Flash-0731',
+		exampleModel: 'DeepSeek-V4-Flash',
 		requirement: 'email',
-		verified: '2026-09-02',
-		freeModels: 5,
+		verified: '2027-01-01',
+		freeModels: 16,
 		maxContext: '1M',
-		rateLimit: '$10 of usage per day (~10M–111M tokens, resets daily)',
-		modalities: ['text', 'image', 'vision'],
+		rateLimit: '20 requests/minute per account, plus a daily cap in points',
+		modalities: ['text', 'image', 'vision', 'reasoning', 'embedding'],
 		openaiCompatible: true,
 		docsUrl: 'https://developer.amd.com.cn/radeon/tokenfactory',
 		gotchas: [
-			'The five Public Free Model APIs are the shared endpoints. Dedicated Model APIs spend account compute credits.',
-			'DeepSeek-V4-Flash-Vision-Exp is marked Limited Free. The standing free text ids are DeepSeek-V4-Flash-0731 and Qwen3.8-Flash-Next.',
-			'The portal lives on developer.amd.com.cn. Click a free card to copy the key and the curl sample.'
+			'The daily cap is counted in points, not dollars. It differs between accounts and resets at 00:00 Beijing time.',
+			'Prompts and outputs are logged for about two days. AMD says they are not used for training, and that the service is not for production.',
+			'The portal lives on developer.amd.com.cn and some new accounts are reviewed before they get a key.',
+			'Dedicated Model APIs on the same page are not part of the free pool: they spend account compute credits.'
 		]
 	},
 	requesty: {
@@ -197,25 +198,20 @@ export const PROVIDERS: Record<string, Provider> = {
 		baseUrl: 'https://api.cerebras.ai/v1',
 		apiKeyUrl: 'https://cloud.cerebras.ai/',
 		envVar: 'CEREBRAS_API_KEY',
-		exampleModel: 'gpt-oss-120b',
+		exampleModel: 'qwen-3.8-27b',
 		requirement: 'card',
-		verified: '2026-09-02',
-		freeModels: 2,
+		verified: '2027-01-01',
+		freeModels: 3,
 		maxContext: '65K',
-		rateLimit: '5 requests/minute, 30K tokens/minute, 1M tokens/day',
+		rateLimit: 'Per model: Qwen 3.8 27B 300 requests/minute; GPT-OSS 120B 5/minute and 1M tokens/day',
 		modalities: ['text', 'image', 'reasoning'],
 		openaiCompatible: true,
 		docsUrl: 'https://inference-docs.cerebras.ai/',
-		sdk: {
-			id: 'cerebras',
-			name: 'Cerebras Cloud SDK',
-			npm: '@cerebras/cerebras_cloud_sdk',
-			pip: 'cerebras_cloud_sdk'
-		},
+		sdk: { id: 'cerebras', name: 'Cerebras Cloud SDK', npm: '@cerebras/cerebras_cloud_sdk', pip: 'cerebras_cloud_sdk' },
 		gotchas: [
-			'The public catalogue is two models: gpt-oss-120b and gemma-4-31b. Llama, Qwen and DeepSeek left.',
-			'Signup grants $5 once. A payment method unlocks the credit; after the five dollars you buy more.',
-			'5 requests/minute is low — batch your work rather than firing requests in a loop.'
+			'Signup grants $5 once. A verified payment method unlocks it and it expires after 30 days; there is no standing free tier.',
+			'GPT-OSS 120B is capped at 5 requests/minute. Qwen 3.8 27B gets 300 a minute and 150K uncached tokens, so start there.',
+			'Gemma 4 31B left on 3 September 2026. Inkling 2 Small is a preview available until 13 January 2027.'
 		]
 	},
 	'cloudflare-workers-ai': {
@@ -325,19 +321,20 @@ export const PROVIDERS: Record<string, Provider> = {
 		baseUrl: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1',
 		apiKeyUrl: 'https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/',
 		envVar: 'OVH_AI_ENDPOINTS_ACCESS_TOKEN',
-		exampleModel: 'Meta-Llama-3_3-70B-Instruct',
-		requirement: 'none',
-		verified: '2026-09-02',
-		freeModels: 7,
-		maxContext: '262K',
-		rateLimit: '2 requests/minute anonymous; 400 requests/minute with a key',
-		modalities: ['text', 'image', 'audio', 'speech', 'code'],
+		exampleModel: 'Olala-v1.0-mini-7A1B',
+		requirement: 'card',
+		verified: '2027-01-01',
+		freeModels: 8,
+		maxContext: '62K',
+		rateLimit: '400 requests/minute with a key',
+		modalities: ['text', 'image', 'speech'],
 		openaiCompatible: true,
 		docsUrl: 'https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/',
 		gotchas: [
-			'The catalog prices seven models at €0: four NVIDIA Riva TTS voices, Qwen3Guard-Gen 0.6B and 8B, and Stable Diffusion XL.',
-			'Chat models (Llama 3.3 70B, GPT-OSS, Qwen 3.5/3.6) are pay-as-you-go once you have a key. Without one you can still call them at 2 requests/minute.',
-			'Five catalog ids are listed as unavailable: Mistral 7B, Mistral Nemo, Mistral Small 3.2, Qwen3-32B and Qwen3-Coder-30B.'
+			'The key needs a Public Cloud project with a payment method. Only the eight €0 models are free with it; the other 25 bill per token.',
+			'The docs still promise 2 anonymous requests a minute. On 1 January 2027 the endpoint allowed one per model and IP, then answered 429 with a retry a year away.',
+			'Stable Diffusion XL retires on 10 February 2027, which leaves seven free models.',
+			'The four Riva voices answer on their own hosts, not on the OpenAI-compatible URL.'
 		]
 	},
 	'kilo-code': {

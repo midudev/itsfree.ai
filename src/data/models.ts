@@ -167,7 +167,7 @@ export const MODELS: Model[] = [
 		apiId: 'deepseek-v4-flash',
 		family: 'deepseek-v4',
 		description:
-			'The current DeepSeek workhorse: 1M of context, thinking as a switch. Official id deepseek-v4-flash; AMD serves DeepSeek-V4-Flash-0731.',
+			'The current DeepSeek workhorse: 1M of context, thinking as a switch. AMD Radeon Cloud serves it free as DeepSeek-V4-Flash.',
 		context: '1M',
 		openWeights: true,
 		tags: ['open weights', 'reasoning', 'long context']
@@ -235,7 +235,7 @@ export const MODELS: Model[] = [
 		apiId: 'Qwen3.8-Flash-Next',
 		family: 'qwen3',
 		description:
-			'The Flash-Next 3.8 checkpoint. AMD Radeon Cloud serves this exact id on the $10/day Token Factory quota.',
+			'The Flash-Next 3.8 checkpoint. AMD Radeon Cloud serves it on the free Token Factory pool.',
 		context: '262K',
 		openWeights: true,
 		tags: ['open weights', 'fast', 'multilingual']
@@ -327,7 +327,7 @@ export const MODELS: Model[] = [
 		vendor: 'google',
 		apiId: 'gemma-4-31b',
 		description:
-			'Google’s open 31B. Cerebras serves gemma-4-31b on a $5 signup credit; Requesty lists google/gemma-4-31b-it at $0.',
+			'Google’s open 31B. Free on Google AI Studio and on AMD Radeon Cloud’s Token Factory.',
 		context: '262K',
 		openWeights: true,
 		tags: ['open weights', 'multimodal']
