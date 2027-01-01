@@ -147,6 +147,24 @@ export const PROVIDERS: Record<string, Provider> = {
 			'The docs table lists 9 free ids; live /v1/models has 12 at $0. Laguna here is 33K, not the 256K NIM window. nemotron-3.5-content-safety is a classifier.'
 		]
 	},
+	vaaya: {
+		baseUrl: 'https://vaaya.ai/api/llm/v1',
+		apiKeyUrl: 'https://vaaya.ai/free-llm-api/key',
+		envVar: 'VAAYA_API_KEY',
+		exampleModel: 'vaaya/free',
+		requirement: 'email',
+		freeModels: 4,
+		maxContext: '1M',
+		rateLimit: '30 requests/minute, 200,000 tokens/day',
+		modalities: ['text', 'image', 'vision', 'reasoning', 'embedding', 'speech'],
+		openaiCompatible: true,
+		docsUrl: 'https://vaaya.ai/free-llm-api',
+		gotchas: [
+			'The key needs a GitHub account at least 90 days old, one free key per GitHub account. No card.',
+			'The 200,000 tokens a day are shared across the four chat models and reset at midnight IST (18:30 UTC). Embeddings (1,000,000 tokens a day), speech (5,000 characters) and transcription (30 minutes) have their own daily allowances.',
+			'vaaya/free points at GPT-OSS 120B and falls back to DeepSeek V4 Flash. Paid models on the same key need prepaid credit. Free models are not served in mainland China.'
+		]
+	},
 	'vercel-ai-gateway': {
 		baseUrl: 'https://ai-gateway.vercel.sh/v1',
 		apiKeyUrl: 'https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai',

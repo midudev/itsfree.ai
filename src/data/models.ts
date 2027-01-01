@@ -111,7 +111,7 @@ export const MODELS: Model[] = [
 		vendor: 'openai',
 		apiId: 'gpt-oss-120b',
 		description:
-			'OpenAI’s open-weights release. Runs on your own hardware, or free on Groq. Cerebras still serves it on a $5 signup credit.',
+			'OpenAI’s open-weights release. Runs on your own hardware, or free on Groq and Vaaya (`:free`). Cerebras still serves it on a $5 signup credit.',
 		context: '131K',
 		openWeights: true,
 		tags: ['open weights', 'reasoning']
@@ -167,7 +167,7 @@ export const MODELS: Model[] = [
 		apiId: 'deepseek-v4-flash',
 		family: 'deepseek-v4',
 		description:
-			'The current DeepSeek workhorse: 1M of context, thinking as a switch. Official id deepseek-v4-flash; AMD serves DeepSeek-V4-Flash-0731.',
+			'The current DeepSeek workhorse: 1M of context, thinking as a switch. Official id deepseek-v4-flash; AMD serves DeepSeek-V4-Flash-0731. Free on Vaaya (`:free`).',
 		context: '1M',
 		openWeights: true,
 		tags: ['open weights', 'reasoning', 'long context']
